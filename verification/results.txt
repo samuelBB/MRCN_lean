@@ -1,0 +1,698 @@
+Num.straight_tape : (Num.PolyTime DenseOut.translate ∧
+    ∀ (x : List Bool),
+      Incidence.Wiring.stretchLanguage x ↔ StarOut.crossLanguage Split.Kind.straight (DenseOut.translate x)) ∧
+  (Num.PolyTime fun x => (ETR.writer x).1) ∧
+    ∀ (y : List Bool), StarOut.crossLanguage Split.Kind.straight y ↔ ETR.etrLanguage (ETR.writer y).1
+'MRCN.Num.straight_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Girth.high_girth : ∀ (e : ℚ), 0 < e → Girth.Complete (Girth.nearRoot ↑e)
+'MRCN.Girth.high_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Girth.fixed_girth : ∀ (g : ℕ), Girth.Complete fun x => ↑g
+'MRCN.Girth.fixed_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Girth.high_girth_real : ∀ (e : ℝ),
+  0 < e →
+    Girth.Hard (Girth.nearRoot e) ∧
+      ∃ f,
+        Num.PolyTime f ∧
+          ∀ (y : Charge.Bits),
+            Girth.girthyInput (Girth.nearRoot e) y → (Girth.girthyLanguage (Girth.nearRoot e) y ↔ ETR.etrLanguage (f y))
+'MRCN.Girth.high_girth_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Num.class_complete : ∀ {d : ℕ},
+  d ≤ 1 →
+    (Num.NPTime (Split.Chain.Lists.cubicCross Split.Kind.convex d) ∧
+        Num.SatHard (Split.Chain.Lists.cubicCross Split.Kind.convex d)) ∧
+      (Num.NPTime (Split.cubicCurve d) ∧ Num.SatHard (Split.cubicCurve d)) ∧
+        Num.SatHard (Split.Chain.Lists.cubicCross Split.Kind.straight d)
+'MRCN.Num.class_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Num.scheme_tape : ∀ {b q : ℕ},
+  1 ≤ b →
+    1 ≤ q →
+      ∀ {d : ℕ},
+        d ≤ 1 →
+          (Num.PolyTime fun x =>
+              (Charge.chain Split.Sat.program (Split.Chain.Lists.program (Split.Sat.gapScale b q) d) x).1) ∧
+            ∀ (x : Charge.Bits),
+              Split.Sat.satYes x ∨ Split.Sat.satNo b q x →
+                ∃ N N' es,
+                  ∃ (h : DenseOut.Plain N es),
+                    (Charge.chain Split.Sat.program (Split.Chain.Lists.program (Split.Sat.gapScale b q) d) x).1 =
+                        DenseOut.graphBits N N' es ∧
+                      (d = 1 → Split.ConnectedCubic (StarOut.table N es ⋯)) ∧
+                        (d = 0 → Split.TwoShort (StarOut.table N es ⋯)) ∧
+                          ∀ (κ : Split.Kind) (z : ℝ),
+                            Split.Chain.ratio (Split.Sat.gapScale b q) * ↑(κ.best (StarOut.table N es ⋯)) ≤ z →
+                              z ≤ ↑(κ.best (StarOut.table N es ⋯)) → (Split.Sat.satYes x ↔ ↑N' - 1 < z)
+'MRCN.Num.scheme_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Example.Witness.separation : Graph.Simple (Graph.ends Example.fixed 0 1) ∧
+  Fintype.card (Graph.Vertex Example.fixed) = 1164 ∧
+    Fintype.card (Graph.Label Example.fixed) = 41597 ∧
+      (∃ p r,
+          IsGreatest (Split.Pseudolinear.Disk.curveScores (Graph.ends Example.fixed 0 1) fun x => 1) p ∧
+            IsGreatest (Set.range (Graph.properCount Example.fixed 0 1)) r ∧ r + 104 ≤ p) ∧
+        Split.opt Split.realOrders (Graph.ends Example.fixed 0 1) + 104 ≤
+          Split.opt Split.abstractOrders (Graph.ends Example.fixed 0 1)
+'MRCN.Example.Witness.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Example.Witness.class_separation : ∀ (P : (Graph.Label Example.fixed → ↑unitInterval → Pt) → Prop),
+  (∀ (a : Graph.Label Example.fixed → ↑unitInterval → Pt),
+      Nonempty (Split.Pseudolinear.Disk.Drawing (Graph.ends Example.fixed 0 1) a) → P a) →
+    ∃ p r,
+      IsGreatest {v | ∃ a, P a ∧ (Split.Pseudolinear.arcTotal (Graph.ends Example.fixed 0 1) a fun x => 1) = v} p ∧
+        IsGreatest (Set.range (Graph.properCount Example.fixed 0 1)) r ∧ r + 104 ≤ p
+'MRCN.Example.Witness.class_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Precision.unweighted : ∀ (bound : ℕ),
+  ∃ V E x x_1 G,
+    have N := Fintype.card V;
+    Graph.Simple G ∧
+      bound < N ∧
+        ∃ k K d₀,
+          N ^ 2 ≤ 10 ^ 18 * k ^ 3 ∧
+            Graph.gp d₀ ∧
+              K ≤ Precision.crossings G d₀ ∧
+                (∀ (d : V → Pt) (b : ℕ), Record.Grid d b → K ≤ Precision.crossings G d → 2 ^ k ≤ b) ∧
+                  ∀ (L : ℕ),
+                    N < 2 ^ L →
+                      ∀ (δ : ℝ),
+                        0 ≤ δ →
+                          δ ≤ 1 →
+                            (10 ^ 27 * δ * ↑L ^ 2) ^ 3 * ↑N ^ 4 ≤ 1 →
+                              ∀ (d : V → Pt),
+                                (1 - δ) * Precision.crossings G d₀ ≤ Precision.crossings G d →
+                                  ∀ (b : ℕ), Record.Grid d b → 2 ^ k ≤ b
+'MRCN.Precision.unweighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Precision.weighted : ∀ (bound : ℕ),
+  ∃ V E x x_1 G w,
+    have N := Fintype.card V;
+    Graph.Simple G ∧
+      bound < N ∧
+        Fintype.card E ≤ 60000 * N ∧
+          (∀ (e : E), 0 < w e ∧ w e ≤ 10 ^ 12 * N ^ 2) ∧
+            ∃ k K d₀,
+              N ≤ 200000 * k ∧
+                Graph.gp d₀ ∧
+                  K ≤ Weighted.score G w d₀ ∧
+                    (∀ (d : V → Pt) (b : ℕ), Record.Grid d b → K ≤ Weighted.score G w d → 2 ^ k ≤ b) ∧
+                      ∀ (L : ℕ),
+                        N < 2 ^ L →
+                          ∀ (δ : ℝ),
+                            0 ≤ δ →
+                              δ ≤ 1 →
+                                10 ^ 20 * δ * ↑N ^ 2 * ↑L ^ 2 ≤ 1 →
+                                  ∀ (d : V → Pt),
+                                    (1 - δ) * Weighted.score G w d₀ ≤ Weighted.score G w d →
+                                      ∀ (b : ℕ), Record.Grid d b → 2 ^ k ≤ b
+'MRCN.Precision.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Template.same_families : ∀ (h : ℕ),
+  54 ≤ h →
+    ∃ B,
+      Template.Plain B ∧
+        Template.Heavy B ∧
+          2 ^ h ≤ Template.USize B ∧
+            2 ^ h ≤ Template.WSize B ∧
+              Template.USize B ^ 2 ≤ 10 ^ 18 * Template.bitExponent h ^ 3 ∧
+                Template.WSize B ≤ 210000 * Template.bitExponent h ∧
+                  Template.Profile (Precision.crossings (Template.plainGraph B)) h (target (Template.dense B)) ∧
+                    Template.Profile (Weighted.score (Template.heavyGraph B) (Template.weights B)) h
+                      (Weighted.reference (Template.light B) (Band.whole (Template.spec B) h))
+'MRCN.Template.same_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+Num.writer_tape : (Num.PolyTime fun x => (ETR.writer x).1) ∧
+  ∀ (x : List Bool), StarOut.crossLanguage Split.Kind.straight x ↔ ETR.etrLanguage (ETR.writer x).1
+'MRCN.Num.writer_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Split.Pseudolinear.Disk.curve_optimum : ∀ {X I : Type} [inst : Fintype X] [inst_1 : Fintype I] {G : I → Split.Pair X},
+  Graph.Simple G → IsGreatest (Split.Pseudolinear.Disk.curveScores G fun x => 1) ↑(Split.opt Split.abstractOrders G)
+'MRCN.Split.Pseudolinear.Disk.curve_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Split.Pseudolinear.Disk.Curve.crossing : ∀ {R : ℝ} {C D : Split.Pseudolinear.Disk.Curve R},
+  0 < R →
+    0 < Split.Pseudolinear.Disk.cr (C.path 1) (D.path 1) →
+      C.Once D →
+        ∃ t₀ u₀,
+          Split.Pseudolinear.interior t₀ ∧
+            Split.Pseudolinear.interior u₀ ∧
+              (∀ (t : ↑unitInterval), (D.sgn (C.path t) = 1 ↔ t < t₀) ∧ (D.sgn (C.path t) = -1 ↔ t₀ < t)) ∧
+                ∀ (u : ↑unitInterval), (C.sgn (D.path u) = 1 ↔ u₀ < u) ∧ (C.sgn (D.path u) = -1 ↔ u < u₀)
+'MRCN.Split.Pseudolinear.Disk.Curve.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Split.Pseudolinear.Disk.Curve.parallel : ∀ {R : ℝ} {C D : Split.Pseudolinear.Disk.Curve R},
+  0 < R →
+    C.path 1 = D.path 1 →
+      (∀ (t u : ↑unitInterval), Split.Pseudolinear.interior t → Split.Pseudolinear.interior u → C.path t ≠ D.path u) →
+        (∀ (t : ↑unitInterval), Split.Pseudolinear.interior t → D.sgn (C.path t) = 1 ∧ C.sgn (D.path t) = -1) ∨
+          ∀ (t : ↑unitInterval), Split.Pseudolinear.interior t → D.sgn (C.path t) = -1 ∧ C.sgn (D.path t) = 1
+'MRCN.Split.Pseudolinear.Disk.Curve.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Split.Pseudolinear.Disk.Configuration.criterion_count : ∀ {X J : Type} (P : Split.Pseudolinear.Disk.Configuration X J)
+  [Fintype X] [Fintype J],
+  ∃ t,
+    t.Acyclic ∧
+      (∀ (a b c : X), [a, b, c].Nodup → (t.side a b c = true ↔ P.Left a b c)) ∧
+        (∀ (a b c d : X), [a, b, c, d].Nodup → (P.Meet a b c d ↔ t.cross (a, b) (c, d))) ∧
+          ∀ (I : Type) [inst : Fintype I] (G : I → Split.Pair X),
+            Graph.Simple G →
+              (Split.pairs fun i j => i ≠ j ∧ P.Meet (G i).1 (G i).2 (G j).1 (G j).2) = Split.score G t.cross
+'MRCN.Split.Pseudolinear.Disk.Configuration.criterion_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Num.curve_np : Num.NPTime Split.curveLanguage
+'MRCN.Num.curve_np' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Split.star_interval : ∀ {V I : Type} (G : I → Split.Pair V) (t : ℕ) [Fintype V] [inst : Fintype I]
+  (M : Split.Model (Split.Nodes V 1 t)),
+  t * Split.mc G ≤ Split.opt M (Split.star G t) ∧ Split.opt M (Split.star G t) ≤ t * Split.mc G + Split.independent G
+'MRCN.Split.star_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Split.star_recover : ∀ {V I : Type} (G : I → Split.Pair V) (t : ℕ) [Fintype V] [inst : Fintype I]
+  (M : Split.Model (Split.Nodes V 1 t)), Split.independent G < t → Split.opt M (Split.star G t) / t = Split.mc G
+'MRCN.Split.star_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Num.star_tape : ∀ {q : ℕ},
+  0 < q →
+    (Num.PolyTime fun x => (StarOut.program q x).1) ∧
+      (∀ (κ : Split.Kind) (x : List Bool), StarOut.cutLanguage x ↔ StarOut.crossLanguage κ (StarOut.program q x).1) ∧
+        ∀ (x : List Bool), StarOut.cutLanguage x ↔ Split.curveLanguage (StarOut.program q x).1
+'MRCN.Num.star_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Num.star_gap_tape : ∀ {ρ hi lo : ℝ},
+  0 ≤ ρ →
+    lo < ρ * hi →
+      ∃ q b,
+        0 < q ∧
+          (Num.PolyTime fun x => (StarOut.program q x).1) ∧
+            ∀ {N c : ℕ} {es : List (ℕ × ℕ)} (h : DenseOut.Plain N es),
+              (StarOut.program q (DenseOut.graphBits N c es)).1 = StarOut.starBits q N c es ∧
+                ∀ (Q : ℕ),
+                  0 < Q →
+                    ∀ (κ : Split.Kind) (v : ℝ),
+                      have z := κ.best (StarOut.table (N + (1 + StarOut.leaves q es)) (StarOut.starList q N es) ⋯);
+                      ρ * ↑z ≤ v →
+                        v ≤ ↑z →
+                          (hi * ↑Q ≤ ↑(Split.mc (StarOut.table N es ⋯)) → ↑b < v / (↑(StarOut.leaves q es) * ↑Q)) ∧
+                            (↑(Split.mc (StarOut.table N es ⋯)) ≤ lo * ↑Q → v / (↑(StarOut.leaves q es) * ↑Q) < ↑b)
+'MRCN.Num.star_gap_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Split.Band.separator : ∀ {V I : Type} [inst : Fintype I] (G : I → Split.Pair V) {s : ℕ} (hs : 3 ≤ s) (p q : V) (d : ℕ)
+  (M : Split.Model (Split.Nodes V s s)) [Fintype V],
+  d ≤ 1 →
+    have t := 3 * s - 1;
+    have f := Fintype.card I;
+    have v := Split.opt M (Split.Band.graph hs G p q d);
+    3 * (Split.choose2 t + t * Split.mc G) + 2 ≤ 3 * v + 10 * t ∧
+      v ≤ Split.choose2 t + t * Split.mc G + Split.choose2 f + 2 * (f + t) + 1
+'MRCN.Split.Band.separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Split.Band.structure_both : ∀ {V I : Type} [inst : Fintype I] (G : I → Split.Pair V) {s : ℕ} (hs : 3 ≤ s) (p q : V),
+  Graph.Simple G →
+    Split.linked G →
+      Split.Band.endsOnly G p q →
+        (Graph.Simple (Split.Band.graph hs G p q 1) ∧
+            Split.linked (Split.Band.graph hs G p q 1) ∧
+              ∀ (x : Split.Nodes V s s), Split.degree (Split.Band.graph hs G p q 1) x = 3) ∧
+          Graph.Simple (Split.Band.graph hs G p q 0) ∧
+            Split.linked (Split.Band.graph hs G p q 0) ∧
+              Split.Band.endsOnly (Split.Band.graph hs G p q 0) (Sum.inl q) (Split.Band.right hs) ∧
+                Split.degTwo (Split.Band.graph hs G p q 0)
+'MRCN.Split.Band.structure_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Split.Pseudolinear.Disk.CurveDrawing.folding : ∀ {X I : Type} [inst : Fintype X] [inst_1 : Fintype I]
+  {G : I → Split.Pair X} {arc : I → ↑unitInterval → Pt} (D : Split.Pseudolinear.Disk.CurveDrawing G arc) (w : I → ℝ),
+  (∀ (i : I), 0 ≤ w i) →
+    ∃ d,
+      Lattice.Generic d ∧
+        (∃ q, Function.Injective q ∧ Split.curve q d) ∧
+          Split.Pseudolinear.arcTotal G arc w ≤ 2 * Split.Fold.total G w (Split.geom d)
+'MRCN.Split.Pseudolinear.Disk.CurveDrawing.folding' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Split.OneCutEntry.large_curve : ∀ {X : Type} [DecidableEq X] [inst : Fintype X] {Ω : Type} [inst_1 : Fintype Ω]
+  (es : List (Split.Pair X)) (label : X → ℕ),
+  Function.Injective label →
+    ∀ (g : Split.Encoded.Input),
+      g.edges = List.map (fun e => (label e.1, label e.2)) es →
+        g.vertices = List.ofFn (label ∘ ⇑(Fintype.equivFin X).symm) →
+          ∀ (O : Split.Mass.CutOracle (Split.SmallSearch.edgeGraph es)) (oracle : Ω → List Bool → List Bool × ℕ)
+            (draw :
+              Split.FairBits.Word (Split.FairBits.width (Fintype.card X).factorial) → (s : ℕ) → Split.FairBits.Word s),
+            (∀ (w : Split.FairBits.Word (Split.FairBits.width (Fintype.card X).factorial)),
+                draw w (Split.FairBits.width (Fintype.card X).factorial) = w) →
+              ∀ (side : Ω → ℕ → Bool),
+                (∀ (ω : Ω),
+                    (oracle ω (g.restrict (Split.CutRuntime.keep (Split.OneCutRuntime.hubList g))).bits).1 =
+                      List.map (side ω) g.vertices) →
+                  (∀ (ω : Ω) (x : X),
+                      side ω (label x) =
+                        O.run
+                          (Split.Block.outsideEdges (Split.SmallSearch.edgeGraph es) fun v =>
+                            label v ∈ Split.OneCutRuntime.hubList g)
+                          ω x) →
+                    10 ^ 13 ≤ es.length →
+                      ∀ {arc : Fin es.length → ↑unitInterval → Pt}
+                        (D : Split.Pseudolinear.Disk.CurveDrawing (Split.SmallSearch.edgeGraph es) arc),
+                        (11 / 25 * Split.Pseudolinear.arcTotal (Split.SmallSearch.edgeGraph es) arc fun x => 1) ≤
+                          Split.OneCut.seedMean O fun ω =>
+                            (∑ w,
+                                ↑(Split.RuntimeEntry.outputScore g
+                                    (Split.OneCutEntry.run (10 ^ 13) (oracle ω) (draw w) g.bits).1)) /
+                              2 ^ Split.FairBits.width (Fintype.card X).factorial
+'MRCN.Split.OneCutEntry.large_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Split.OneCutEntry.small_curve : ∀ {X : Type} [DecidableEq X] [Fintype X] (es : List (Split.Pair X)) (label : X → ℕ),
+  Function.Injective label →
+    ∀ (g : Split.Encoded.Input),
+      g.edges = List.map (fun e => (label e.1, label e.2)) es →
+        g.vertices.Nodup →
+          (∀ v ∈ Split.SmallSearch.vertexList g.edges, v ∈ g.vertices) →
+            ∀ (oracle : List Bool → List Bool × ℕ) (draw : (s : ℕ) → Split.FairBits.Word s) (cap : ℕ),
+              g.edges.length < cap →
+                ∀ {arc : Fin es.length → ↑unitInterval → Pt}
+                  (D : Split.Pseudolinear.Disk.CurveDrawing (Split.SmallSearch.edgeGraph es) arc),
+                  (Split.Pseudolinear.arcTotal (Split.SmallSearch.edgeGraph es) arc fun x => 1) ≤
+                    2 * ↑(Split.RuntimeEntry.outputScore g (Split.OneCutEntry.run cap oracle draw g.bits).1)
+'MRCN.Split.OneCutEntry.small_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Split.OneCutEntry.run_cost : ∀ (g : Split.Encoded.Input) (cap : ℕ) (oracle : List Bool → List Bool × ℕ)
+  (draw : (s : ℕ) → Split.FairBits.Word s),
+  g.vertices.Nodup →
+    (∀ v ∈ Split.SmallSearch.vertexList g.edges, v ∈ g.vertices) →
+      ∀ (side : ℕ → Bool),
+        (¬g.edges.length < cap →
+            (oracle (g.restrict (Split.CutRuntime.keep (Split.OneCutRuntime.hubList g))).bits).1 =
+              List.map side g.vertices) →
+          ∀ (C : ℕ → ℕ),
+            Monotone C →
+              (∀ (bits : List Bool), (oracle bits).2 ≤ C bits.length) →
+                (Split.OneCutEntry.run cap oracle draw g.bits).2 ≤
+                  8 * g.size + 5 +
+                    if g.edges.length < cap then Split.SmallRuntime.smallBound (2 * cap) (g.size + 1)
+                    else Split.OneCutRuntime.oneBound g.vertices.length g.size (C g.size)
+'MRCN.Split.OneCutEntry.run_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Num.planar_tape : (Num.PolyTime fun x => (PlanarOut.program x).1) ∧
+  (∀ (κ : Split.Kind) (x : List Bool), PlanarOut.fasLanguage x ↔ StarOut.crossLanguage κ (PlanarOut.program x).1) ∧
+    (∀ (κ : Split.Kind) (x : List Bool), PlanarOut.fasArcs x → PlanarOut.planarCross κ (PlanarOut.program x).1) ∧
+      (∀ (x : List Bool), PlanarOut.fasArcs x → Split.planarCurve (PlanarOut.program x).1) ∧
+        ∀ (x : List Bool), ¬PlanarOut.fasLanguage x → ¬Split.planarCurve (PlanarOut.program x).1
+'MRCN.Num.planar_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+@decode : ∀ {V : Type} (T : Row V) (z : V → Pt) (p m : V),
+  Valid T p m → Good T z p m → ∃ i j, Realized T z (oriented (T.A (Sum.inr i)) (T.B (Sum.inr j)) (z p))
+'MRCN.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+@extract : ∀ {I V : Type} (T : I → Row V) (z : V → Pt) (p m : V),
+  (∀ (i : I), Valid (T i) p m) → (∀ (i : I), Good (T i) z p m) → Realizes T z
+'MRCN.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Encoding.core_bounds : ∀ {V : Type} (T : Row V) (z : V → Pt) (p m : V),
+  within T ≤ (q T.k * (q T.k - 1) / 2) ^ 2 ∧
+    ∑ i, ∑ j, cr (T.A i) (T.B j) (z p) (z m) ≤ q T.k ^ 2 ∧
+      ∑ i, ∑ j, ∑ v ∈ T.R, legs T z (T.A i) (T.B j) v ≤ 2 * ↑T.R.card * q T.k * (q T.k - 1)
+'MRCN.Encoding.core_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Encoding.convex_attains : ∀ {V : Type} (k : ℕ),
+  ∃ r d,
+    Function.Injective r ∧
+      Split.curve r d ∧
+        (∀ (i j : Ix k), r (Sum.inl i) < r (Sum.inr j)) ∧ within (Encoding.drawn k d) = withinMax (Encoding.drawn k d)
+'MRCN.Encoding.convex_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Plane.AffinePlane.Orientation.convex_chain : ∀ {A : Type} [inst : TopologicalSpace A] {P : Plane.AffinePlane A}
+  (o : P.Orientation) {L : P.Line} {φ : ℝ → A},
+  Continuous φ →
+    Function.Injective φ →
+      Set.range φ = P.pts L →
+        ∀ {s : SignType},
+          s ≠ 0 →
+            ∀ {F : Set A},
+              F.Finite →
+                (∀ z ∈ F, z ∉ P.pts L) →
+                  (∀ z ∈ F, ∀ w ∈ F, Plane.AffinePlane.SameSide L z w) →
+                    ∀ {q : ℕ} (t : Fin q → ℝ),
+                      StrictMono t →
+                        ∀ (U : Fin q → Set A),
+                          (∀ (i : Fin q), U i ∈ nhds (φ (t i))) →
+                            ∃ v,
+                              (∀ (i : Fin q), v i ∈ U i) ∧
+                                o.Chain v s ∧
+                                  ∃ τ,
+                                    τ ≠ 0 ∧
+                                      ∀ (i j : Fin q),
+                                        i < j → ∀ z ∈ F, o.χ (v i) (v j) z = τ ∧ o.χ (φ (t i)) (φ (t j)) z = τ
+'MRCN.Plane.AffinePlane.Orientation.convex_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Plane.AffinePlane.window : ∀ {A : Type} [inst : TopologicalSpace A] {P : Plane.AffinePlane A} (o : P.Orientation)
+  {ι : Type} [Finite ι] (L : ι → P.Line) {F : Set A},
+  F.Finite →
+    (∀ (i : ι), ∀ z ∈ F, z ∉ P.pts (L i)) →
+      ∃ W,
+        IsCompact W ∧
+          P.Convex W ∧
+            F ⊆ interior W ∧
+              (∀ (i j : ι), L i ≠ L j → P.pts (L i) ∩ P.pts (L j) ⊆ interior W) ∧
+                (∀ (i : ι), (P.pts (L i) ∩ interior W).Nonempty) ∧
+                  ∃ α β,
+                    ∀ (i : ι),
+                      α i ≠ β i ∧
+                        P.pts (L i) ∩ frontier W = {α i, β i} ∧
+                          ∀ U ∈ nhds (α i),
+                            ∀ V ∈ nhds (β i),
+                              ∀ (s : SignType),
+                                s ≠ 0 →
+                                  ∀ (q : ℕ),
+                                    ∃ a b,
+                                      (∀ (j : Fin q), a j ∈ U ∩ interior W) ∧
+                                        (∀ (j : Fin q), b j ∈ V ∩ interior W) ∧
+                                          o.Chain (Fin.append a b) s ∧
+                                            (∀ (j k : Fin q),
+                                                j < k → ∀ z ∈ F, o.χ (a j) (a k) z = s ∧ o.χ (b j) (b k) z = s) ∧
+                                              (∀ (j k : Fin q), ∀ z ∈ F, o.χ (a j) (b k) z = o.χ (α i) (β i) z) ∧
+                                                ∀ (j k : Fin q),
+                                                  ↑j = 0 →
+                                                    ↑k + 1 = q →
+                                                      j < k →
+                                                        o.χ (α i) (β i) (a j) = s ∧
+                                                          o.χ (α i) (β i) (a k) = -s ∧
+                                                            o.χ (α i) (β i) (b j) = -s ∧ o.χ (α i) (β i) (b k) = s
+'MRCN.Plane.AffinePlane.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.construct : ∀ {I V : Type} [inst : Fintype I] [Fintype V] (W : I → Row V) (p m : V) [Nonempty I],
+  (∀ (i : I), Valid (W i) p m) → ∀ {z : V → Pt}, Realizes W z → ∃ A B w, target W ≤ score (Strip.relabel W A B) w p m
+'MRCN.Strip.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Dense.Realization.completeness : ∀ {I V : Type} [inst : Fintype I] [Fintype V] {W : I → Row V}
+  (D : Dense.Realization W) {p m : V},
+  p ≠ m → (∀ (i : I), Valid (W i) p m) → Graph.Simple (Graph.ends W p m) ∧ ∃ a E, target W ≤ E.total fun x => 1
+'MRCN.Dense.Realization.completeness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Dense.Realization.maximum : ∀ {I V : Type} [inst : Fintype I] [Fintype V] {W : I → Row V} (D : Dense.Realization W)
+  {p m : V},
+  p ≠ m →
+    (∀ (i : I), Valid (W i) p m) →
+      ∃ v, IsGreatest (Split.Pseudolinear.Disk.curveScores (Graph.ends W p m) fun x => 1) v ∧ target W ≤ v
+'MRCN.Dense.Realization.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Encoding.halfplane_deficit : ∀ {V : Type} {T : Row V} {a b : Pt} {s t : Ix T.k → Bool},
+  (∀ (i : Ix T.k), Encoding.Fair a b (T.A i) (s i)) →
+    (∀ (j : Ix T.k), Encoding.Fair a b (T.B j) (t j)) →
+      (∃ o, (Encoding.misplaced s o + Encoding.misplaced t !o) ≤ q T.k) ∧
+        ∀ (o : Bool),
+          (Encoding.misplaced s o + Encoding.misplaced t !o) ≤ q T.k →
+            (q T.k * (Encoding.misplaced s o + Encoding.misplaced t !o) -
+                  2 * Encoding.misplaced s o * Encoding.misplaced t !o) ≤
+                q T.k ^ 2 - core T a b ∧
+              q T.k / 2 * (Encoding.misplaced s o + Encoding.misplaced t !o) ≤
+                q T.k * (Encoding.misplaced s o + Encoding.misplaced t !o) -
+                  2 * Encoding.misplaced s o * Encoding.misplaced t !o
+'MRCN.Encoding.halfplane_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pair_charge : ∀ {V : Type} (T S : Row V) (z : V → Pt),
+  between T S z ≤ betweenMax T S - (1 - coeff T - coeff S) * (q T.k ^ 2 * q S.k ^ 2 - cc T S)
+'MRCN.pair_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Encoding.score_upper : ∀ {V I : Type} [inst : Fintype I] (T : I → Row V) (z : V → Pt) (p m : V),
+  Fits T → ∀ {B : ℝ}, MRCN.residual T z p m ≤ B → score T z p m ≤ target T + B
+'MRCN.Encoding.score_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Encoding.bad_budget : ∀ {V I : Type} [inst : Fintype I] (T : I → Row V) (z : V → Pt) (p m : V),
+  Fits T →
+    ∀ {B L : ℝ},
+      MRCN.residual T z p m ≤ B → target T - L ≤ score T z p m → ∑ i with ¬Good (T i) z p m, ↑(T i).k ^ 2 ≤ B + L
+'MRCN.Encoding.bad_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Encoding.candidate_gap : ∀ {V I : Type} [inst : Fintype I] (T : I → Row V) (z : V → Pt) (p m : V),
+  (∀ (i : I), Valid (T i) p m) →
+    ∀ {K : ℕ},
+      (∀ (i : I), (T i).k = K) →
+        (∀ (i j : I), i ≠ j → 2 * (↑(T i).R.card + ↑(T j).R.card) ≤ q K) →
+          ∀ {B : ℝ},
+            MRCN.residual T z p m ≤ B →
+              ((∃ i, ¬Good (T i) z p m) → score T z p m ≤ target T + B - (q K - 2) ^ 2) ∧
+                (B < (q K - 2) ^ 2 → target T ≤ score T z p m → (∀ (i : I), Good (T i) z p m) ∧ Realizes T z)
+'MRCN.Encoding.candidate_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Encoding.default_size : ∀ {V I : Type} [inst : Fintype I] (T : I → Row V) (z : V → Pt) (p m : V) {K : ℕ},
+  ↑K = 2 * readers T + 1 →
+    (∀ (i j : I), i ≠ j → 2 * (↑(T i).R.card + ↑(T j).R.card) ≤ q K) ∧
+      MRCN.residual T z p m ≤ budget (readers T) ∧ budget (readers T) < (q K - 2) ^ 2
+'MRCN.Encoding.default_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Graph.encoding : ∀ {I V : Type} [inst : Fintype I] [Fintype V] (W : I → Row V) (p m : V) [Nonempty I],
+  (∀ (i : I), Valid (W i) p m) →
+    (∀ (i : I), ↑(W i).k = 2 * readers W + 1) →
+      Graph.Simple (Graph.ends W p m) ∧ ((∃ z, Realizes W z) ↔ ∃ d, Graph.gp d ∧ target W ≤ Graph.properCount W p m d)
+'MRCN.Graph.encoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Graph.vertex_size : ∀ {I V : Type} [inst : Fintype I] [inst_1 : Fintype V] (W : I → Row V),
+  Fintype.card (Graph.Vertex W) = Fintype.card V + ∑ i, 2 * ((W i).k + 2)
+'MRCN.Graph.vertex_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Graph.edge_size : ∀ {I V : Type} [inst : Fintype I] (W : I → Row V),
+  Fintype.card (Graph.Label W) = ∑ i, ((W i).k + 2) ^ 2 + (∑ i, (W i).R.card * 2 + 1)
+'MRCN.Graph.edge_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ETR.stretchable_cells : ∀ {n : ℕ} (D : Arrangement.Sweep.Raw.Diagram n) (top : Fin n → Bool),
+  ETR.Stretchable D ↔ ETR.CellStretch D top
+'MRCN.ETR.stretchable_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ETR.stretchable_local : ∀ {n : ℕ} (D : Arrangement.Sweep.Raw.Diagram n), ETR.Stretchable D ↔ ETR.LocalStretch D
+'MRCN.ETR.stretchable_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+Num.table_tape : Num.PolyTime Num.tableMap ∧
+  (∀ (x : List Bool), Incidence.Wiring.stretchLanguage x ↔ Num.tableLanguage (Num.tableMap x)) ∧
+    ∀ {n : ℕ} (D : Arrangement.Sweep.Raw.Diagram n),
+      Num.tableMap (Incidence.Wiring.diagramBits D) = Num.tableBits n (Arrangement.Sweep.Raw.tableL D).1 ∧
+        (Arrangement.Sweep.Raw.tableL D).1[n]? = some (List.replicate n true) ∧
+          (Arrangement.Sweep.Raw.tableL D).1[0]? = some (List.replicate n false) ∧
+            (∀ (F : Fin n → Form),
+                Num.RealizesTable n (Arrangement.Sweep.Raw.tableL D).1 F →
+                  (∃ p, ∀ (i : Fin n), 0 < (F i).val p) ∧ ∃ m, ∀ (i : Fin n), (F i).val m < 0) ∧
+              ∀ (top : Fin n → Bool) (F : Fin n → Form),
+                (∀ (i : Fin n), Source.Genuine (F i)) →
+                  Arrangement.fits (Arrangement.Sweep.table (D.wiring top)) F →
+                    Num.RealizesTable n (Arrangement.Sweep.Raw.tableL D).1 fun i =>
+                      if top i = true then F i else { a := -(F i).a, b := -(F i).b, c := -(F i).c }
+'MRCN.Num.table_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Num.weighted_tape : (Num.PolyTime (Num.unitMap ∘ DenseOut.translate) ∧
+    ∀ (x : List Bool), Incidence.Wiring.stretchLanguage x ↔ Num.weightLanguage (Num.unitMap (DenseOut.translate x))) ∧
+  Num.PolyTime Num.weightMap ∧ ∀ (y : Charge.Bits), Num.weightLanguage y ↔ ETR.etrLanguage (Num.weightMap y)
+'MRCN.Num.weighted_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ETR.promise_gap : ∀ {n : ℕ} [NeZero n] (D : Arrangement.Sweep.Raw.Diagram n) (top : Fin n → Bool),
+  (ETR.Stretchable D →
+      (ETR.red D top).2 ≤ Split.opt Split.straight (Arrangement.Serial.graph (Arrangement.Serial.input D) ⋯)) ∧
+    (¬ETR.Stretchable D →
+      Split.opt Split.straight (Arrangement.Serial.graph (Arrangement.Serial.input D) ⋯) + ETR.gapSize n ≤
+        (ETR.red D top).2)
+'MRCN.ETR.promise_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sparse.obstruction : (∀ (i : Example.I),
+    0 ∈ Example.used i ∧ 1 ∈ Example.used i ∧ Example.pol i 0 = true ∧ Example.pol i 1 = false) ∧
+  (∃ w z,
+      (∀ (i j : Example.I), i ≠ j → Sparse.CrossOnce (w i) (w j)) ∧
+        ∀ (i : Example.I),
+          ∀ v ∈ Example.used i, if Example.pol i v = true then (w i) (z v).1 < (z v).2 else (z v).2 < (w i) (z v).1) ∧
+    ¬∃ F z,
+        ∀ (i : Example.I),
+          ∀ v ∈ Example.used i, if Example.pol i v = true then 0 < (F i).val (z v) else (F i).val (z v) < 0
+'MRCN.Sparse.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sample.universal : ∀ {V : Type} [inst : Fintype V] (d : V → Pt),
+  ∃ y,
+    Lattice.Generic y ∧
+      Lattice.Preserves d y ∧
+        (∀ (i : V), Lattice.Integral (y i) ∧ Lattice.Box (2 ^ 2 ^ (30 * Fintype.card V)) (y i)) ∧
+          Record.Grid y (2 ^ (30 * Fintype.card V)) ∧
+            ∀ (E : Type) [inst : Fintype E] (G : E → V × V) (w : E → ℕ),
+              Precision.crossings G d ≤ Precision.crossings G y ∧ Weighted.score G w d ≤ Weighted.score G w y
+'MRCN.Sample.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sample.threshold : ∀ {V : Type} [inst : Fintype V] {E : Type} [inst_1 : Fintype E] (G : E → V × V) {K : ℝ},
+  (∃ d, K ≤ Precision.crossings G d) →
+    ∃ y,
+      Lattice.Generic y ∧
+        K ≤ Precision.crossings G y ∧
+          ∀ (i : V), Lattice.Integral (y i) ∧ Lattice.Box (2 ^ 2 ^ (30 * Fintype.card V)) (y i)
+'MRCN.Sample.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Height.span_ratio : ∀ {H : ℝ} {p r u v : Pt},
+  Height.meet H p →
+    Height.meet H r → Height.meet H u → Height.meet H v → u ≠ v → Height.len p r / Height.len u v < 2 ^ 11 * H ^ 24
+'MRCN.Height.span_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Model.atlas : ∀ (h : ℕ), Nonempty (Slots.Atlas h)
+'MRCN.Model.atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Slots.layout : {h : ℕ} → (A : Slots.Atlas h) → Record.Layout (Source.rawSheet (Slots.data A)) h
+'MRCN.Slots.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Slots.linear : ∀ {h : ℕ} {D : Source.Raw (Slots.Line h) (Slots.Lab h)},
+  D.owner = Slots.own → (∀ (i : Slots.Line h), D.used i ⊆ Slots.mask i) → Source.LinearSize D h
+'MRCN.Slots.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Record.read_layout : ∀ {I V : Type} {S : Record.Sheet I V} {H : ℝ} {gone : ℕ → Bool} {h : ℕ} (L : Record.Layout S h)
+  (D : Record.Decoded S H gone),
+  Bypass.loss h gone < 2 ^ h →
+    ∃ x u v, Bypass.Squares h gone x ∧ 2 < x 0 ∧ Bypass.Ratio H u ∧ Bypass.Ratio H v ∧ x (Bypass.last h) ≤ u * v
+'MRCN.Record.read_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bypass.vertex_count : ∀ (h : ℕ), Bypass.last h + 3 = 4 * 2 ^ h
+'MRCN.Bypass.vertex_count' depends on axioms: [propext, Quot.sound]
+@Bypass.ordered : ∀ {h i j : ℕ}, Bypass.Arc h i j → i < j ∧ j ≤ Bypass.last h
+'MRCN.Bypass.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Bypass.predecessors : ∀ {h j : ℕ}, ∃ x, ∀ (i : ℕ), Bypass.Arc h i j → i + 1 = j ∨ i = x
+'MRCN.Bypass.predecessors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bypass.mass : ∀ (h : ℕ), (Bypass.charge h fun x s => s) = 2 * 2 ^ h * (h + 1)
+'MRCN.Bypass.mass' depends on axioms: [propext]
+Bypass.linear_sqrt : ∀ (h : ℕ), Bypass.sqrtCost h ≤ 8 * 2 ^ h
+'MRCN.Bypass.linear_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bypass.survive : ∀ (h : ℕ) (gone : ℕ → Bool),
+  Bypass.loss h gone < 2 ^ h → ∃ d, Bypass.Path h gone 0 (Bypass.last h) d ∧ 2 ^ h ≤ d + 2 * Bypass.loss h gone
+'MRCN.Bypass.survive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Template.same_families : ∀ (h : ℕ),
+  54 ≤ h →
+    ∃ B,
+      Template.Plain B ∧
+        Template.Heavy B ∧
+          2 ^ h ≤ Template.USize B ∧
+            2 ^ h ≤ Template.WSize B ∧
+              Template.USize B ^ 2 ≤ 10 ^ 18 * Template.bitExponent h ^ 3 ∧
+                Template.WSize B ≤ 210000 * Template.bitExponent h ∧
+                  Template.Profile (Precision.crossings (Template.plainGraph B)) h (target (Template.dense B)) ∧
+                    Template.Profile (Weighted.score (Template.heavyGraph B) (Template.weights B)) h
+                      (Weighted.reference (Template.light B) (Band.whole (Template.spec B) h))
+'MRCN.Template.same_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+Template.intermediate : ∀ (h : ℕ),
+  ∃ B,
+    Template.Plain B ∧
+      Template.Heavy B ∧
+        Template.Trade (Precision.crossings (Template.plainGraph B)) h ∧
+          Template.Trade (Weighted.score (Template.heavyGraph B) (Template.weights B)) h
+'MRCN.Template.intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Gate.four_cell : ∀ {f g u v : Form} {a b c d r s t w : Pt},
+  Gate.Corner f g u v r →
+    Gate.Corner g f u v s →
+      Gate.Corner f g v u t →
+        Gate.Corner g f v u w →
+          Gate.Column f g u v a →
+            Gate.Column f g v u b →
+              Gate.Column u v f g c →
+                Gate.Column u v g f d →
+                  ∃ x,
+                    det a b x = 0 ∧
+                      det c d x = 0 ∧ Gate.Inside f g u v x ∧ ∀ (y : Pt), det a b y = 0 → det c d y = 0 → x = y
+'MRCN.Gate.four_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lattice.short_grid : ∀ {X : Type} [inst : Fintype X] (d : X → Pt) (h : ℕ),
+  1 ≤ h →
+    3 ≤ Fintype.card X →
+      (∀ (i : X), Lattice.Integral (d i)) →
+        (∀ (i : X), Lattice.Box (↑h) (d i)) →
+          ∃ y,
+            Function.Injective y ∧
+              (∀ (i j k : X), i ≠ j → j ≠ k → i ≠ k → det (y i) (y j) (y k) ≠ 0) ∧
+                (∀ (i : X), Lattice.Integral (y i) ∧ Lattice.Box (5 * ↑h ^ 2 * ↑(Fintype.card X) ^ 3) (y i)) ∧
+                  Lattice.Preserves d y
+'MRCN.Lattice.short_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Lattice.short_grid_scores : ∀ {X : Type} [inst : Fintype X] (d : X → Pt) (h : ℕ),
+  1 ≤ h →
+    3 ≤ Fintype.card X →
+      (∀ (i : X), Lattice.Integral (d i)) →
+        (∀ (i : X), Lattice.Box (↑h) (d i)) →
+          ∃ y,
+            Function.Injective y ∧
+              (∀ (i j k : X), i ≠ j → j ≠ k → i ≠ k → det (y i) (y j) (y k) ≠ 0) ∧
+                (∀ (i : X), Lattice.Integral (y i) ∧ Lattice.Box (5 * ↑h ^ 2 * ↑(Fintype.card X) ^ 3) (y i)) ∧
+                  (∀ (i j k l : X), Graph.Proper (d i) (d j) (d k) (d l) → Graph.Proper (y i) (y j) (y k) (y l)) ∧
+                    ∀ (A : Type) [inst : Fintype A] (G : A → X × X) (w : A → ℕ),
+                      Precision.crossings G d ≤ Precision.crossings G y ∧ Weighted.score G w d ≤ Weighted.score G w y
+'MRCN.Lattice.short_grid_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Weighted.row_deficit : ∀ {I V : Type} [inst : Fintype I] (W : I → Row V) (w : I → ℕ) [inst_1 : Fintype V],
+  (∀ (i : I), 0 < w i) →
+    Graph.Simple (Weighted.graph W) ∧
+      (∀ (e : Weighted.Label W), 0 < Weighted.weights W w e) ∧
+        Fintype.card (Weighted.Node I V) = Fintype.card V + 4 * Fintype.card I ∧
+          Fintype.card (Weighted.Label W) = 4 * Fintype.card I + 2 * Weighted.signs W ∧
+            (Weighted.Feasible W →
+                ∃ d, Graph.gp d ∧ Weighted.reference W w ≤ Weighted.score (Weighted.graph W) (Weighted.weights W w) d) ∧
+              ∀ (d : Weighted.Node I V → Pt),
+                ∃ F,
+                  (∀ i ∉ F,
+                      Source.Genuine (Weighted.support d i) ∧ Realized (W i) (Weighted.z d) (Weighted.support d i)) ∧
+                    Weighted.score (Weighted.graph W) (Weighted.weights W w) d ≤
+                      Weighted.reference W w + ↑(Weighted.residual W) - ∑ i ∈ F, ↑(w i)
+'MRCN.Weighted.row_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Weighted.compact_sharp : ∀ {I V : Type} [inst : Fintype I] (W : I → Row V) (w : I → ℕ) [Fintype V],
+  (∀ (i : I), Weighted.residual W < w i) →
+    (Weighted.Feasible W ↔
+      ∃ d, Graph.gp d ∧ Weighted.reference W w ≤ Weighted.score (Weighted.graph W) (Weighted.weights W w) d)
+'MRCN.Weighted.compact_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Num.Spec.bounded_tape : Num.PolyTime Num.Spec.boundMap ∧
+  (∀ (x : Charge.Bits), Num.Spec.specLanguage x ↔ Num.Spec.sparseLanguage (Num.Spec.boundMap x)) ∧
+    ∀ (D : Incidence.Compute.Input),
+      D.WellFormed →
+        D.UniqueKeys →
+          Num.Spec.boundMap (Incidence.Compute.specBits D) =
+              Incidence.Compute.specBits (Incidence.Compute.boundedInput D) ∧
+            (Incidence.Compute.boundedInput D).lines = 18 * (D.lines + D.signs.length) ∧
+              (Incidence.Compute.boundedInput D).witnesses =
+                  D.witnesses + 4 * D.lines + 36 * (D.lines + D.signs.length) ∧
+                (Incidence.Compute.boundedInput D).signs.length ≤ 216 * (D.lines + D.signs.length) ∧
+                  Num.Spec.Sparse (Incidence.Compute.boundedInput D) ∧
+                    ∀ (z : ℕ → Pt) (L : ℕ → Form),
+                      (∀ i < (Incidence.Compute.boundedInput D).lines,
+                          Source.Genuine (L i) ∧
+                            ∀ (v : ℕ) (b : Bool),
+                              (i, v, b) ∈ (Incidence.Compute.boundedInput D).signs →
+                                if b = true then 0 < (L i).val (z v) else (L i).val (z v) < 0) →
+                        ∀ i < D.lines,
+                          z (Incidence.Compute.support D i 0) ≠ z (Incidence.Compute.support D i 1) ∧
+                            ∃ G,
+                              Source.Genuine G ∧
+                                (∀ (x : Pt),
+                                    G.val x = 0 ↔
+                                      det (z (Incidence.Compute.support D i 0)) (z (Incidence.Compute.support D i 1))
+                                          x =
+                                        0) ∧
+                                  ∀ (v : ℕ) (b : Bool),
+                                    (i, v, b) ∈ D.signs → if b = true then 0 < G.val (z v) else G.val (z v) < 0
+'MRCN.Num.Spec.bounded_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Incidence.Bounded.bounded_incidence : ∀ {I V : Type} [inst : Fintype I] [inst_1 : Fintype V] (R : I → Finset V)
+  (pos : I → V → Bool),
+  (Incidence.Bounded.Realizes (Incidence.Bounded.sgn R pos) ↔ Incidence.Bounded.Orig R pos) ∧
+    (∀ (r : Incidence.Bounded.Row R pos), (Incidence.Bounded.supp R pos r).card ≤ 12) ∧
+      (∀ (w : Incidence.Bounded.Wit R pos), (Incidence.Bounded.occ R pos w).card ≤ 9) ∧
+        Fintype.card (Incidence.Bounded.Wit R pos) =
+            Fintype.card V + 4 * Fintype.card I + 36 * (Fintype.card I + ∑ i, (R i).card) ∧
+          Fintype.card (Incidence.Bounded.Row R pos) = 18 * (Fintype.card I + ∑ i, (R i).card)
+'MRCN.Incidence.Bounded.bounded_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Machines.Wire.tape_reduction : ∀ (x : List Bool),
+  ∃ s o,
+    Machines.Wire.transducer.step^[2 * (Machines.Wire.clockPoly.coeff * (x.length + 1) ^ 5)]
+          (Machines.Wire.transducer.start, Machines.Tapes.load ∘ Machines.Wire.input x) =
+        (Sum.inr (), s) ∧
+      s (Sum.inr 2) = Machines.Tapes.load (Machines.Wire.word (Incidence.Wiring.outputBits o)) ∧
+        Incidence.Wiring.outputBits o = (Incidence.Wiring.binary x).1 ∧
+          (Incidence.Wiring.outputBits o).length ≤ Incidence.Wiring.sweepSizePoly.coeff * (x.length + 1) ^ 3 ∧
+            o.Bounded ∧
+              (Incidence.Wiring.stretchLanguage x ↔ o.Attains) ∧
+                (Incidence.Wiring.stretchLanguage x ↔ ETR.Holds o.certificate) ∧
+                  ∀ (h : o.Valid),
+                    Incidence.Wiring.stretchLanguage x ↔ ∃ d, ↑o.threshold ≤ Weighted.score (o.ends h) o.weight d
+'MRCN.Machines.Wire.tape_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeightedBounded.weighted_bounded : ∀ {I V : Type} [inst : Fintype I] [inst_1 : Fintype V] (R : I → Finset V)
+  (pos : I → V → Bool),
+  Graph.Simple (Weighted.graph (WeightedBounded.rows R pos)) ∧
+    (∀ (e : Weighted.Label (WeightedBounded.rows R pos)),
+        0 < Weighted.weights (WeightedBounded.rows R pos) (WeightedBounded.wt R pos) e) ∧
+      (∀ (x : Weighted.Node (Incidence.Bounded.Row R pos) (Incidence.Bounded.Wit R pos)),
+          Split.degree (Weighted.graph (WeightedBounded.rows R pos)) x ≤ 18) ∧
+        (∀ (e : Weighted.Label (WeightedBounded.rows R pos)),
+            Weighted.weights (WeightedBounded.rows R pos) (WeightedBounded.wt R pos) e = WeightedBounded.fee R pos ∨
+              Weighted.weights (WeightedBounded.rows R pos) (WeightedBounded.wt R pos) e ≤ 13) ∧
+          WeightedBounded.fee R pos ≤
+              2601 * Fintype.card (Weighted.Node (Incidence.Bounded.Row R pos) (Incidence.Bounded.Wit R pos)) ^ 2 + 1 ∧
+            ((∃ d,
+                  Graph.gp d ∧
+                    Weighted.reference (WeightedBounded.rows R pos) (WeightedBounded.wt R pos) ≤
+                      Weighted.score (Weighted.graph (WeightedBounded.rows R pos))
+                        (Weighted.weights (WeightedBounded.rows R pos) (WeightedBounded.wt R pos)) d) →
+                Incidence.Bounded.Orig R pos) ∧
+              (Incidence.Bounded.Realizes (Incidence.Bounded.sgn R pos) →
+                ∃ d,
+                  Graph.gp d ∧
+                    Weighted.reference (WeightedBounded.rows R pos) (WeightedBounded.wt R pos) ≤
+                      Weighted.score (Weighted.graph (WeightedBounded.rows R pos))
+                        (Weighted.weights (WeightedBounded.rows R pos) (WeightedBounded.wt R pos)) d)
+'MRCN.WeightedBounded.weighted_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WeightedBounded.threshold_iff : ∀ {I V : Type} [inst : Fintype I] [inst_1 : Fintype V] (R : I → Finset V)
+  (pos : I → V → Bool),
+  (∃ d,
+      Graph.gp d ∧
+        Weighted.reference (WeightedBounded.rows R pos) (WeightedBounded.wt R pos) ≤
+          Weighted.score (Weighted.graph (WeightedBounded.rows R pos))
+            (Weighted.weights (WeightedBounded.rows R pos) (WeightedBounded.wt R pos)) d) ↔
+    Incidence.Bounded.Orig R pos
+'MRCN.WeightedBounded.threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedBounded.precision_relative : ∀ (bound : ℕ), WeightedBounded.RelativeWitness bound
+'MRCN.WeightedBounded.precision_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Girth.path_le : ∀ {a b : Pt} (p : ℕ → Pt) (h : ℕ),
+  ∑ k ∈ Finset.range (2 * h + 1), cr a b (p k) (p (k + 1)) ≤
+    2 * ↑h + mark (∀ k < 2 * h + 1, Cross a b (p k) (p (k + 1)))
+'MRCN.Girth.path_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Girth.ends_opp : ∀ {a b : Pt} {p : ℕ → Pt} {h : ℕ},
+  (∀ k < 2 * h + 1, Cross a b (p k) (p (k + 1))) → Girth.Opp a b (p 0) (p (2 * h + 1))
+'MRCN.Girth.ends_opp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Split.Sat.Formula.exact : ∀ {m : ℕ} (F : Split.Sat.Formula m),
+  92 * m ≤ Split.mc F.graph ↔ ∃ α, ∀ (j : Fin m), F.Holds α j
+'MRCN.Split.Sat.Formula.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Split.Sat.Formula.gap : ∀ {m : ℕ} (F : Split.Sat.Formula m) {b : ℕ},
+  (∀ (v : ℕ), {o | F.var o = v}.card ≤ b) → ∃ α, {j | ¬F.Holds α j}.card + 3 * b * Split.mc F.graph ≤ 3 * b * (92 * m)
+'MRCN.Split.Sat.Formula.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Split.Sat.Formula.simple : ∀ {m : ℕ} (F : Split.Sat.Formula m), Graph.Simple F.graph
+'MRCN.Split.Sat.Formula.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Split.Sat.Formula.cubic : ∀ {m : ℕ} (F : Split.Sat.Formula m) (x : Fin m × Fin 64), Split.degree F.graph x = 3
+'MRCN.Split.Sat.Formula.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Split.Sat.Formula.edges_card : ∀ {m : ℕ}, Fintype.card (Fin m × Split.Sat.Slot) = 96 * m
+'MRCN.Split.Sat.Formula.edges_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Split.Pseudolinear.Disk.half_grid : ∀ {X I : Type} [inst : Fintype X] [inst_1 : Fintype I] (G : I → Split.Pair X)
+  (w : I → ℕ) (L : ℕ),
+  1 ≤ Fintype.card X →
+    Fintype.card X ≤ 2 ^ L →
+      ∃ y,
+        Lattice.Generic y ∧
+          (∀ (i : X), Lattice.Integral (y i)) ∧
+            Record.Grid y (6 + 9 * L) ∧
+              ∀ v ∈ Split.Pseudolinear.Disk.curveScores G fun i => ↑(w i), v ≤ 2 * Weighted.score G w y
+'MRCN.Split.Pseudolinear.Disk.half_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Split.half_abstract : ∀ {X I : Type} [inst : Fintype X] [inst_1 : Fintype I] (G : I → Split.Pair X),
+  Split.opt Split.abstractOrders G ≤ 2 * Split.opt Split.convex G
+'MRCN.Split.half_abstract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Branch.degree_tolerance : ∀ (bound : ℕ), Branch.DegreeWitness bound
+'MRCN.Branch.degree_tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]
