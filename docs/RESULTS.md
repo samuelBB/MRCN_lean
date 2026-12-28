@@ -20,7 +20,7 @@ A blank remark means that the Lean statement is the one in the paper, up to expl
 |---|---|---|---|
 | Lemma 2.1 | Membership in ∃ℝ | `Num.writer_tape` ([FormulaTape](../MRCN/FormulaTape.lean)) | A polynomial-time Turing machine writes the existential sentence. ∃ℝ is represented by the language of true existential sentences, `ETR.etrLanguage`. |
 
-## 3. Pseudolinear optimization
+## 3. NP-completeness and approximation
 
 | Paper | Subject | Lean | Remarks |
 |---|---|---|---|
@@ -30,11 +30,11 @@ A blank remark means that the Lean statement is the one in the paper, up to expl
 | Proposition 3.4 | Star separator | `Split.star_interval` ([Star](../MRCN/Star.lean))<br>`Split.star_recover` ([Star](../MRCN/Star.lean)) | For every drawing model given by its sets of crossing pairs. With 3.1 this includes disk drawings. |
 | Corollary 3.5 | Approximating the crossing count | `Num.star_tape` ([StarTape](../MRCN/StarTape.lean))<br>`Num.star_gap_tape` ([StarTape](../MRCN/StarTape.lean)) | The reduction runs on a Turing machine. The last step, comparing the approximate value with a fixed rational number, does not. **Cited:** the MaxCut gap on simple graphs, from peer-reviewed work for every ratio above 16/17, and from a preprint for every ratio above the Goemans–Williamson constant. |
 | Lemma 3.6 | Cubic separator | `Split.Band.separator` ([Separator](../MRCN/Separator.lean))<br>`Split.Band.structure_both` ([Separator](../MRCN/Separator.lean)) | The bounds, and the degrees and connectedness of both outputs. |
-| Proposition 3.7 | Folding | `Disk.CurveDrawing.folding` ([CurveOptimum](../MRCN/CurveOptimum.lean)) | Also with nonnegative weights. |
-| Proposition 3.8 | A polynomial-time crossing approximation | `Split.OneCutEntry.large_curve` ([OneCutEntry](../MRCN/OneCutEntry.lean))<br>`Split.OneCutEntry.small_curve` ([OneCutEntry](../MRCN/OneCutEntry.lean))<br>`Split.OneCutEntry.run_cost` ([OneCutEntry](../MRCN/OneCutEntry.lean)) | The bound 11/25 on the expected score is checked. Below 10^13 edges the algorithm searches all orders, and the factor is one half. The guarantee of the cut algorithm (0.878) is a **hypothesis**, `Split.Mass.CutOracle`, and the algorithm may be randomized. Running time is a declared step count, not a Turing machine. |
+| Proposition 3.7 | Convex drawings keep half the crossings | `Disk.CurveDrawing.folding` ([CurveOptimum](../MRCN/CurveOptimum.lean)) | Also with nonnegative weights. |
+| Proposition 3.8 | An 11/25-approximation algorithm | `Split.OneCutEntry.large_curve` ([OneCutEntry](../MRCN/OneCutEntry.lean))<br>`Split.OneCutEntry.small_curve` ([OneCutEntry](../MRCN/OneCutEntry.lean))<br>`Split.OneCutEntry.run_cost` ([OneCutEntry](../MRCN/OneCutEntry.lean)) | The bound 11/25 on the expected score is checked. Below 10^13 edges the algorithm searches all orders, and the factor is one half. The guarantee of the cut algorithm (0.878) is a **hypothesis**, `Split.Mass.CutOracle`, and the algorithm may be randomized. Running time is a declared step count, not a Turing machine. |
 | Theorem 3.9 | Planar bipartite graphs | `Num.planar_tape` ([PlanarTape](../MRCN/PlanarTape.lean)) | One output for the three models, with its graph class: simple, connected, bipartite, planar, treedepth at most five, treewidth exactly two. The class is stated for yes instances with at least one arc; for all other inputs, which are no instances or have no arcs, only the threshold is stated. Membership is the general statement `Num.curve_np` (or `Num.convex_np`), without a test for the class. **Cited:** feedback arc set is NP-hard. |
 
-## 4. Dense encoding
+## 4. Encoding point–line sidedness by crossings
 
 | Paper | Subject | Lean | Remarks |
 |---|---|---|---|
@@ -49,7 +49,7 @@ A blank remark means that the Lean statement is the one in the paper, up to expl
 | Corollary 4.9 | Candidate gap | `Encoding.candidate_gap` ([EncodingLemmas](../MRCN/EncodingLemmas.lean))<br>`Encoding.default_size` ([EncodingLemmas](../MRCN/EncodingLemmas.lean)) |  |
 | Proposition 4.10 | Dense encoding | `Graph.encoding` ([Proper](../MRCN/Proper.lean))<br>`Graph.vertex_size` ([Reduction](../MRCN/Reduction.lean))<br>`Graph.edge_size` ([Reduction](../MRCN/Reduction.lean)) | The time to encode a general partial specification is **not formalized**. For the specifications that come from wiring diagrams it is part of 1.1. |
 
-## 5. Stretchability, hardness and separation
+## 5. ∃ℝ-completeness and separation from the pseudolinear maximum
 
 | Paper | Subject | Lean | Remarks |
 |---|---|---|---|
@@ -59,14 +59,14 @@ A blank remark means that the Lean statement is the one in the paper, up to expl
 | Corollary 5.4 | Promise gap | `ETR.promise_gap` ([PromiseGap](../MRCN/PromiseGap.lean)) | On the output of the reduction for 1.1, with the gap 2R² + 3R + 1. **Cited:** as in 1.1. |
 | Lemma 5.5 | Sparse obstruction | `Sparse.obstruction` ([SparseSigns](../MRCN/SparseSigns.lean)) | Realized by eight x-monotone curves, every two of which cross once, and by no straight lines. |
 
-## 6. Coordinate height
+## 6. Coordinate precision: upper bound and arrangement span
 
 | Paper | Subject | Lean | Remarks |
 |---|---|---|---|
 | Proposition 6.1 | Universal upper bound | `Sample.universal` ([UniversalGrid](../MRCN/UniversalGrid.lean))<br>`Sample.threshold` ([UniversalGrid](../MRCN/UniversalGrid.lean)) | Coordinates of at most 2^(2^(30N)). Also with weights. |
 | Lemma 6.2 | Height and span | `Height.span_ratio` ([Height](../MRCN/Height.lean)) | Stated for every pair of distances. The bound on the span follows at once. |
 
-## 7. Coordinate lower bounds
+## 7. Coordinate precision: lower bounds from repeated squaring
 
 | Paper | Subject | Lean | Remarks |
 |---|---|---|---|

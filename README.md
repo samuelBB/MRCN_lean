@@ -24,7 +24,7 @@ The paper asks how many pairs of edges of a graph can cross when the edges are s
 - **No axioms beyond the usual ones.** Every theorem uses at most `propext`, `Classical.choice` and `Quot.sound`. The sources contain no `sorry`, no added axiom and no `native_decide`.
 - **Hardness of the source problems is cited.** Lean proves the reductions. That stretchability, 3SAT, the MaxCut gap problem and feedback arc set are hard is taken from the literature. [docs/CITED_INPUTS.md](docs/CITED_INPUTS.md) states each input next to its source.
 - **Complexity classes are defined here,** because Mathlib has none. Polynomial time means a deterministic multitape Turing machine with a polynomial step bound. NP and ∃ℝ are built on it.
-- **Two parts are weaker than in the paper.** For the approximation algorithm (Proposition 3.8) the guarantee of the cut algorithm is a hypothesis, and its running time is a declared step count. The time needed to encode a general partial specification (Propositions 4.10 and C.1) is not formalized.
+- **Four parts are weaker than in the paper.** For the approximation algorithm (Proposition 3.8) the guarantee of the cut algorithm is a hypothesis, and its running time is a declared step count. The time needed to encode a general partial specification (Propositions 4.10 and C.1) is not formalized. Neither is a test for the graph class in Theorem 3.9, nor the routine last step from a gap problem to inapproximability in Theorem 1.3 and Corollary 3.5.
 
 A proof checker confirms that the theorems follow from the definitions. Whether the definitions say what the paper means is for a reader to judge. [docs/DEFINITIONS.md](docs/DEFINITIONS.md) is a short reading list for that.
 
