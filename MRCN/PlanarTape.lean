@@ -1,7 +1,7 @@
 import MRCN.StarTape
 import MRCN.PlanarClass
 
-/-! # The planar reduction on a Turing machine (3.9)
+/-! # The planar reduction on a Turing machine (3.7)
 
 Every number of `PlanarNumbers` and every output field of `PlanarProgram` as
 an expression in the numerical language. The vertex count is at most one more
@@ -165,7 +165,7 @@ theorem planar_stack : StackTime fun x => (PlanarOut.program x).1 := by
       obtain ⟨e, p⟩ := (PlanarOut.decode_iff x a.1 a.2.1 a.2.2).mp hd
       exact absurd e.symm (h _ ⟨a, rfl, p⟩)
 
-/-- Theorem 3.9 on bit lists. A multitape Turing machine computes the
+/-- Theorem 3.7 on bit lists. A multitape Turing machine computes the
 reduction from feedback arc set in polynomial time. The output has the stated
 graph class, and one output is correct for the three optima and for drawings
 with arbitrary pseudolinear curves. -/

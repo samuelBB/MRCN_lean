@@ -18,7 +18,7 @@ theorem overhead {N : ℕ} (p : 1 ≤ N) :
   have r : 2^2 ≤ (2:ℕ)^(20*N+6) := Nat.pow_le_pow_right (by decide) (by omega)
   omega
 
-/-- Proposition 6.1, also preserving the strict orientation of every triple.
+/-- Proposition 7.1, also preserving the strict orientation of every triple.
 The same output works for all edge lists, thresholds and weights. -/
 theorem universal (d : V → Pt) :
     ∃ y : V → Pt, Generic y ∧ Preserves d y ∧

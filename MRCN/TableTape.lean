@@ -2,7 +2,7 @@ import MRCN.NumberTape
 import MRCN.DenseMachine
 import MRCN.RecoversHardness
 
-/-! # The sign table of a wiring diagram on a Turing machine (5.2)
+/-! # The sign table of a wiring diagram on a Turing machine (5.3)
 
 The decoder of the wiring diagram already computes the cells of the sweep,
 one row of signs for each cell. Here one machine writes this table. The table
@@ -298,7 +298,7 @@ theorem table_flips {n : ℕ} (D : Diagram n) (top : Fin n → Bool) (F : Fin n 
     cases ht : top i <;> cases hb : below (D.wiring top) v i <;> simp only [ht, hb] at g ⊢ <;>
       simp [Strict, neg] at g ⊢ <;> exact g
 
-/-- Lemma 5.2 on bit lists. A multitape Turing machine computes the sign
+/-- Lemma 5.3 on bit lists. A multitape Turing machine computes the sign
 table of a wiring diagram in polynomial time. The diagram is stretchable
 exactly when the table is realized by straight lines, and then the
 realization contains the two poles. The last part covers realizations of the

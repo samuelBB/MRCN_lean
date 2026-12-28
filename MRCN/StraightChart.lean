@@ -3,7 +3,7 @@ import MRCN.Generic
 
 /-! # Straight supports for generic configurations
 For every finite generic placement, build a uniform XMono chart with the
-same signs. This supplies the lower witness in Theorem 3.9 for every simple graph.
+same signs. This supplies the lower witness in Theorem 3.7 for every simple graph.
 Diagonal inputs reuse an incident support whenever another vertex exists.
 -/
 set_option autoImplicit false

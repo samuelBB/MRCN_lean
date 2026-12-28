@@ -5,7 +5,7 @@ import MRCN.PlanarTurnTransfer
 import MRCN.PlanarCross
 
 /-! # Certificates and planar graphs for curved drawings
-The results of 3.3 and 3.9 for pseudolinear drawings in a disk with arbitrary
+The results of 3.3 and 3.7 for pseudolinear drawings in a disk with arbitrary
 supporting curves.
 -/
 set_option autoImplicit false
@@ -55,7 +55,7 @@ open Split Red Finset Pseudolinear
 open Bundle (multiplier cutoff graph)
 variable {r : ℕ} (arcs : List (Fin r × Fin r)) (loop : ∀ a ∈ arcs, a.1 ≠ a.2)
 
-/-- The planar reduction of 3.9 decides feedback arc set for curved drawings. -/
+/-- The planar reduction of 3.7 decides feedback arc set for curved drawings. -/
 theorem curve_decision (k : ℕ) :
     (∃ a, Nonempty (Disk.CurveDrawing (graph (multiplier arcs) arcs loop) a) ∧
       (cutoff (multiplier arcs) arcs k : ℝ) ≤

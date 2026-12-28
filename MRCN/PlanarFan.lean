@@ -1,7 +1,7 @@
 import MRCN.PlanarBundle
 
 /-!
-# Weighted representatives of one fan (Theorem 3.9)
+# Weighted representatives of one fan (Theorem 3.7)
 
 Choose one path per bundle, including the dummy o. The score counts
 ordered pairs of distinct bundles, with the common K² factored out.

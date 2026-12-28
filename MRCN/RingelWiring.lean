@@ -4,7 +4,7 @@ import MRCN.PseudolinearSweep
 /-!
 # Ringel's arrangement as a wiring diagram
 
-The realization direction of Lemma 5.5 (sparse obstruction), as explicit
+The realization direction of Lemma 5.6 (sparse obstruction), as explicit
 x-monotone curves.
 
 * `pl a N` interpolates `a 0, …, a N` linearly between consecutive integers

@@ -3,7 +3,7 @@ import Mathlib.Data.Finset.Image
 import Mathlib.Data.Fintype.Sum
 
 /-!
-# The planar reduction: treewidth at most 2 (Theorem 3.9)
+# The planar reduction: treewidth at most 2 (Theorem 3.7)
 
 The pinned Mathlib build has no graph library, so trees and tree
 decompositions are written directly:

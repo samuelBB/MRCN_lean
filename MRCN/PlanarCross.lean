@@ -1,7 +1,7 @@
 import MRCN.PlanarTurnTransfer
 import MRCN.CrossBounds
 
-/-! # Theorem 3.9 optima and thresholds for x-monotone drawings
+/-! # Theorem 3.7 optima and thresholds for x-monotone drawings
 All three families, from uniform strict differences to arbitrary marked
 XCross extensions, have the same attained optimum on the output graph.
 The projective interpretation is a separate question.

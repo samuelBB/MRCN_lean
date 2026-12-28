@@ -2,7 +2,7 @@ import MRCN.ETRPackage
 import MRCN.SerialCost
 
 /-!
-# ∃ℝ-hardness packaging (Theorem 1.1, Corollary 5.3)
+# ∃ℝ-hardness packaging (Theorem 1.1, Corollary 5.4)
 
 The source problem is stretchability of a raw wiring diagram, up to far
 commutations (`Stretchable`). Its ∃ℝ-hardness (Simple Stretchability) is cited,
@@ -20,7 +20,7 @@ changing the answer.
   threshold is not modeled.
 * `mrcn_complete`: ∃ℝ membership (`mrcn_member`) with this conditional
   hardness map.
-* Weighted (5.3): `unit_weights` shows that unit weights give back the
+* Weighted (5.4): `unit_weights` shows that unit weights give back the
   unweighted problem, so `red` also reduces to the weighted problem
   (`wred_correct`).
 -/
@@ -117,7 +117,7 @@ theorem mrcn_complete :
   ⟨mrcn_member, fun _ _ D top rec =>
     ⟨red_correct D top rec, red_size D top, inputSteps_le D⟩⟩
 
-/-! ## Weighted problem (Corollary 5.3) -/
+/-! ## Weighted problem (Corollary 5.4) -/
 
 /-- The weighted threshold problem: weights by edge position. -/
 def WMRCN (a : Input × List ℕ × ℕ) : Prop :=

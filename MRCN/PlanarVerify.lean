@@ -1,6 +1,6 @@
 import MRCN.PlanarNumbered
 
-/-! # Theorem 3.9 from a loopless arc list to a numbered threshold instance
+/-! # Theorem 3.7 from a loopless arc list to a numbered threshold instance
 The same numbered graph and cutoff serve all four optima. A list of
 bits for the uniform XCross verifier suffices at this cutoff exactly
 when at most k deletions make the input acyclic.

@@ -2,7 +2,7 @@ import MRCN.PlanarWord
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
-# The planar reduction: parameters, size and threshold (Theorem 3.9)
+# The planar reduction: parameters, size and threshold (Theorem 3.7)
 
 Input: a loopless digraph on `r` symbols with arc list `arcs`, so `h = |arcs|`,
 and a multiplier `K`.

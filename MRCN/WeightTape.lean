@@ -2,7 +2,7 @@ import MRCN.TripleTape
 import MRCN.FormulaTape
 import MRCN.ETRWeighted
 
-/-! # Weighted crossing number on a Turing machine (5.3)
+/-! # Weighted crossing number on a Turing machine (5.4)
 
 A weighted graph is written as a vertex count, a threshold and a list of
 triples, one for each edge: the two ends and a positive weight. `unitOut`
@@ -247,7 +247,7 @@ theorem weight_correct (x : Charge.Bits) : weightLanguage x ↔ etrLanguage (wei
   · rw [weightMap_other fun N K ts g e => h ⟨N, K, ts, e, g⟩]
     exact iff_of_false (fun ⟨N, K, ts, e, g, _⟩ => h ⟨N, K, ts, e, g⟩) not_sentence
 
-/-- Corollary 5.3 on bit lists. Stretchability of wiring diagrams reduces to
+/-- Corollary 5.4 on bit lists. Stretchability of wiring diagrams reduces to
 the straight threshold with positive integer weights, already with all
 weights one, and that threshold reduces to true existential sentences over
 the reals. Both maps run in polynomial time on a multitape Turing machine. -/

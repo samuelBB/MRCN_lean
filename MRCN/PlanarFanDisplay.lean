@@ -2,7 +2,7 @@ import MRCN.PlanarPaths
 import MRCN.PlanarConstants
 
 /-!
-# The displayed fan terms bound every convex order (Theorem 3.9)
+# The displayed fan terms bound every convex order (Theorem 3.7)
 
 The bound is separately sharp for each fan. Source edges and crossings
 between the two fans are outside the score here.

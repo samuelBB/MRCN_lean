@@ -1,7 +1,7 @@
 import MRCN.PlanarGraph
 
 /-!
-# Linear-ordering FAS equals acyclic-subgraph FAS (Theorem 3.9)
+# Linear-ordering FAS equals acyclic-subgraph FAS (Theorem 3.7)
 
 `Red.decision` reduces to the linear-ordering form of feedback arc set:
 some vertex order has at most `k` backward arcs. `Red.fas_equiv` shows this

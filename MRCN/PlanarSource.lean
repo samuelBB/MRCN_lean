@@ -1,6 +1,6 @@
 import MRCN.PlanarFanEdges
 
-/-! # Ordered source budget for a representative choice (Theorem 3.9) -/
+/-! # Ordered source budget for a representative choice (Theorem 3.7) -/
 set_option autoImplicit false
 namespace MRCN.Planar.Bundle
 open Finset

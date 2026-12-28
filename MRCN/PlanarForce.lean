@@ -1,6 +1,6 @@
 import MRCN.PlanarJoint
 
-/-! # Forcing both fans on the same tuple (Theorem 3.9) -/
+/-! # Forcing both fans on the same tuple (Theorem 3.7) -/
 set_option autoImplicit false
 namespace MRCN.Planar.Bundle
 open Finset

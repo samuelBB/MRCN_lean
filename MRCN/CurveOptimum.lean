@@ -261,7 +261,7 @@ theorem CurveDrawing.total_le (D : CurveDrawing G arc) :
     · simpa [mark, q] using mark_nn (arcCross G a i j)
   · simp only [if_neg h, le_refl]
 
-/-- Theorem 3.1 for pseudolinear drawings in a disk with arbitrary supporting
+/-- Proposition 3.1 for pseudolinear drawings in a disk with arbitrary supporting
 curves: the maximum equals the abstract optimum. -/
 theorem curve_optimum (simple : Graph.Simple G) :
     IsGreatest (curveScores G (fun _ => 1)) (opt abstractOrders G : ℝ) := by
@@ -271,7 +271,7 @@ theorem curve_optimum (simple : Graph.Simple G) :
   obtain ⟨c, F, h⟩ := D.total_le
   exact (h _ fun _ => zero_le_one).trans (upper ⟨c, F, rfl⟩)
 
-/-- Proposition 3.7 for arbitrary supporting curves and nonnegative weights. -/
+/-- Proposition 6.1 for arbitrary supporting curves and nonnegative weights. -/
 theorem CurveDrawing.folding (D : CurveDrawing G arc) (w : I → ℝ) (hw : ∀ i, 0 ≤ w i) :
     ∃ d : X → Pt, Lattice.Generic d ∧ (∃ q, Function.Injective q ∧ Split.curve q d) ∧
       arcTotal G arc w ≤ 2 * Fold.total G w (geom d) := by

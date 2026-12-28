@@ -1,6 +1,6 @@
 import MRCN.PlanarSourceOrder
 
-/-! # Every convex rank score is dominated by a displayed order (Theorem 3.9) -/
+/-! # Every convex rank score is dominated by a displayed order (Theorem 3.7) -/
 set_option autoImplicit false
 noncomputable section
 namespace MRCN.Planar.Bundle

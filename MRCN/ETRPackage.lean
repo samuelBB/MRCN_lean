@@ -1,7 +1,7 @@
 import MRCN.ETRWeighted
 
 /-!
-# MRCN is in ∃ℝ, packaged (2.1)
+# MRCN is in ∃ℝ, packaged (5.2)
 
 Complexity classes are relative to explicit syntax, not Turing machines.
 `ETRMember P size` says there is a map to `ETR.Form` that is correct

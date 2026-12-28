@@ -5,7 +5,7 @@ noncomputable section
 namespace MRCN.Band
 open Copies Record Weighted
 
-/-- The weighted lower half of Theorem 7.3. The same simple graph and
+/-- The weighted lower half of Theorem 7.5. The same simple graph and
 integer weights work simultaneously for all k=n+1 in [1,h+1]. -/
 theorem weighted (h : ℕ) :
     ∃ (V E : Type) (_ : Fintype V) (_ : Fintype E) (G : E → V × V) (w : E → ℕ) (d₀ : V → Pt),

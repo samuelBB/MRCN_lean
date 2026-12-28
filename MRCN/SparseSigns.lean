@@ -1,7 +1,7 @@
 import MRCN.Example
 import MRCN.RingelWiring
 
-/-! # Lemma 5.5 in one statement
+/-! # Lemma 5.6 in one statement
 The sparse signs of §5 have a realization by eight x-monotone curves, every
 two of which meet once and cross there, and no realization by straight lines. -/
 set_option autoImplicit false
@@ -24,7 +24,7 @@ theorem off_wire {v i : ℕ} (hv' : v < 12) : wire i (point v).1 ≠ (point v).2
 def CrossOnce (f g : C(ℝ, ℝ)) : Prop :=
   ∃ x₀, f x₀ = g x₀ ∧ ((∀ x, x ≠ x₀ → 0 < (x - x₀) * (g x - f x)) ∨ ∀ x, x ≠ x₀ → 0 < (x - x₀) * (f x - g x))
 
-/-- 5.5. Vertices 0 and 1 are the poles P and M, on the positive and the
+/-- 5.6. Vertices 0 and 1 are the poles P and M, on the positive and the
 negative side of every line. -/
 theorem obstruction :
     (∀ i : I, (0 : V) ∈ used i ∧ (1 : V) ∈ used i ∧ pol i 0 = true ∧ pol i 1 = false) ∧

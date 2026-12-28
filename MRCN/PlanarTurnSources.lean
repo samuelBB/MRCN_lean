@@ -1,6 +1,6 @@
 import MRCN.PlanarTransversal
 
-/-! # Source edges in a saturated pair of abstract fans (Theorem 3.9) -/
+/-! # Source edges in a saturated pair of abstract fans (Theorem 3.7) -/
 set_option autoImplicit false
 noncomputable section
 namespace MRCN.Planar.TurnFan

@@ -1,7 +1,7 @@
 import MRCN.PlanarConvex
 
 /-!
-# The convex drawing of the planar reduction: the summed count (Theorem 3.9)
+# The convex drawing of the planar reduction: the summed count (Theorem 3.7)
 
 The graph has these edges:
 - `nA` paths of the `y`-fan, ranked, path `m` in bundle `blkA m` (`0` = dummy);

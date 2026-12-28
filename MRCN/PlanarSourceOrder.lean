@@ -1,6 +1,6 @@
 import MRCN.PlanarMixed
 
-/-! # A displayed symbol permutation dominates all source terms (Theorem 3.9) -/
+/-! # A displayed symbol permutation dominates all source terms (Theorem 3.7) -/
 set_option autoImplicit false
 namespace MRCN.Planar.Bundle
 open Finset Split

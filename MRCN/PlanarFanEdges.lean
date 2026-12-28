@@ -1,7 +1,7 @@
 import MRCN.PlanarFanDisplay
 
 /-!
-# Both fans in arbitrary convex orders (Theorem 3.9)
+# Both fans in arbitrary convex orders (Theorem 3.7)
 
 Edge nA nB 0 is the original list with the source summand empty.
 Ranks only need to be injective on the vertices used for the geometric

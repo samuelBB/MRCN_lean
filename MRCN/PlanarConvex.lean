@@ -4,9 +4,9 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
 /-!
-# The convex drawing of the planar reduction: crossing tests (Theorem 3.9)
+# The convex drawing of the planar reduction: crossing tests (Theorem 3.7)
 
-These are the vertices of the displayed cyclic order of Theorem 3.9, cut
+These are the vertices of the displayed cyclic order of Theorem 3.7, cut
 into a line:
 
     D_0 … D_{nA-1} | b_0 … b_{r-1} | x | b_r | a_0 | y | a_1 … a_L | E_0 … E_{nB-1}

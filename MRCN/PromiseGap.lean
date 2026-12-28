@@ -2,7 +2,7 @@ import MRCN.RecoversHardness
 import MRCN.Upper
 
 /-!
-# Corollary 5.4 on the actual reduction
+# Corollary 5.5 on the actual reduction
 
 `uniform_gap` bounds the score of a single placement with a bad row. Here it is carried
 to every drawing of the constructed graph (`Graph.count_gap`), to its straight optimum
@@ -76,7 +76,7 @@ theorem not_realizes [NeZero n] (D : Diagram n) (top : Fin n → Bool)
   obtain ⟨F, hF⟩ := (poles (opposite (D.wiring top))).1 h
   exact hn (recovers D top ⟨F, ((complete (D.wiring top)).projective F).1 hF⟩)
 
-/-- Corollary 5.4 for the bipolarized graph of a raw diagram, in both directions. -/
+/-- Corollary 5.5 for the bipolarized graph of a raw diagram, in both directions. -/
 theorem promise_gap [NeZero n] (D : Diagram n) (top : Fin n → Bool) :
     let W := rows (table (D.wiring top)) (upper n)
     let G := Graph.ends W (.inr true) (.inr false)
@@ -163,7 +163,7 @@ theorem redK_eq [NeZero n] (D : Diagram n) (top : Fin n → Bool) : redK D top =
   rw [redK, target_level, Nat.ceil_natCast]
   exact min_eq_left (h.trans (Nat.le_succ _))
 
-/-- Corollary 5.4 on the emitted instance. A stretchable diagram reaches the threshold,
+/-- Corollary 5.5 on the emitted instance. A stretchable diagram reaches the threshold,
 and otherwise every straight drawing misses it by at least `gapSize n`. -/
 theorem promise_gap [NeZero n] (D : Diagram n) (top : Fin n → Bool) :
     (Stretchable D →

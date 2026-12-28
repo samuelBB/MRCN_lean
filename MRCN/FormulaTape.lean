@@ -2,7 +2,7 @@ import MRCN.NumberGraph
 import MRCN.FormulaProgram
 import MRCN.DenseMachine
 
-/-! # The existential formula on a Turing machine (2.1)
+/-! # The existential formula on a Turing machine (5.2)
 
 `writerPlan` is the program of `FormulaProgram` in the numerical language. It
 validates the graph, stores the short vertex numbers, and lists the tokens of
@@ -223,7 +223,7 @@ theorem writer_stack : StackTime fun x => (writer x).1 := by
       obtain ⟨N, c, es⟩ := a
       exact absurd ((decode_iff _ N c es).mp hd).1.symm (h _)
 
-/-- Lemma 2.1 with machine time: the straight crossing threshold reduces
+/-- Lemma 5.2 with machine time: the straight crossing threshold reduces
 to true existential sentences by a polynomial-time multitape machine. -/
 theorem writer_tape : PolyTime (fun x => (writer x).1) ∧
     ∀ x, crossLanguage .straight x ↔ etrLanguage (writer x).1 := ⟨writer_stack.polyTime, writer_correct⟩

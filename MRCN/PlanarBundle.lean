@@ -1,7 +1,7 @@
 import MRCN.SmallOrders
 
 /-!
-# Arbitrary convex fans (Theorem 3.9)
+# Arbitrary convex fans (Theorem 3.7)
 
 All arguments are ranks in the same cyclic order, with an arbitrary cut.
 A path has center z, interior d and terminal v. We count each crossing

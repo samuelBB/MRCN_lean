@@ -12,4 +12,6 @@ December 24, 2026. Linux x86-64, 4 cores, 15 GB of memory. Lean 4.24.0, Mathlib 
 
 The audit found no axioms other than `propext`, `Classical.choice` and `Quot.sound`. It also checks that no source file contains `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `run_tac` or `run_cmd`, and that `MRCN.lean` imports every module.
 
-[SHA256SUMS](SHA256SUMS) has the hashes of the files that were checked. To compare them, run `shasum -a 256 -c verification/SHA256SUMS` from the root of the repository.
+On December 28, 2026, the numbers and names of the paper's statements were updated in comments of 59 Lean files and in one generator script. Without comments, all Lean files are identical to the ones that were built and audited, so the build and the audit were not repeated. `python3 scripts/regenerate.py` was run again, with the same result.
+
+[SHA256SUMS](SHA256SUMS) has the current hashes of the files, with the updated comments. To compare them, run `shasum -a 256 -c verification/SHA256SUMS` from the root of the repository.

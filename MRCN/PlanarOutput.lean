@@ -4,7 +4,7 @@ import MRCN.StarOutput
 /-! # The planar reduction on bit lists
 
 The map sends a feedback arc set instance to a crossing threshold instance on
-the planar graph of Theorem 3.9. It is defined on every bit list, and one
+the planar graph of Theorem 3.7. It is defined on every bit list, and one
 output is correct for the convex, straight and pseudolinear optima. Charged
 cost is treated separately. -/
 set_option autoImplicit false
@@ -42,7 +42,7 @@ def listed {n m : ℕ} (G : Fin m → Pair (Fin n)) : Numbering G (table n (list
 theorem listing_best {n m : ℕ} (G : Fin m → Pair (Fin n)) (κ : Kind) :
     κ.best (table n (listing G) (listing_lt G)) = κ.best G := (best_eq (listed G) κ).symm
 
-/-- Adjacency in the serialized graph is adjacency in the graph of Theorem 3.9.
+/-- Adjacency in the serialized graph is adjacency in the graph of Theorem 3.7.
 With `Red.output_class` this gives the graph class of the output. -/
 theorem serialized_adj {r : ℕ} (K : ℕ) (arcs : List (Fin r × Fin r)) (loop : ∀ a ∈ arcs, a.1 ≠ a.2)
     (u v : Red.Vx K arcs) :

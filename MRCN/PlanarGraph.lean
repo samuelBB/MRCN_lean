@@ -4,7 +4,7 @@ import Mathlib.Logic.Relation
 /-!
 # The planar reduction as an abstract graph: simple, connected, bipartite, treedepth ≤ 5
 
-`Red.Adj K arcs` is the adjacency relation of the output graph of Theorem 3.9's
+`Red.Adj K arcs` is the adjacency relation of the output graph of Theorem 3.7's
 reduction. Its vertices are the valid vertices `Vx`:
 - `D m` for `m < na`, `E m` for `m < nb`;
 - `a k` for `k ≤ Ln`, `b q` for `q ≤ r`;

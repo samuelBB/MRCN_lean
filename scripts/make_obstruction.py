@@ -9,7 +9,7 @@ lines=[]
 w=lines.append
 w('''import MRCN.Affine
 
-/- Generated proof of the straight-line half of Lemma 5.5. The generator
+/- Generated proof of the straight-line half of Lemma 5.6. The generator
    chooses witnesses and a chain of inequalities, but proves every comparison.
    Rows in the paper are 1..8; witness indices are 0..9. -/
 set_option autoImplicit false

@@ -1,6 +1,6 @@
 import MRCN.PlanarGraphForce
 
-/-! # Reading the source orders directly from convex terminal chords (Theorem 3.9)
+/-! # Reading the source orders directly from convex terminal chords (Theorem 3.7)
 
 Cut the terminal order at any opposite terminal, including a dummy.
 When all terminal chords cross, the sign of an opposite terminal is

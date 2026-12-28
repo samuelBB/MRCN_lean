@@ -1,7 +1,7 @@
 import MRCN.PlanarOptimum
 import MRCN.PlanarFAS
 
-/-! # Maximum convex crossings and feedback arc deletion (Theorem 3.9) -/
+/-! # Maximum convex crossings and feedback arc deletion (Theorem 3.7) -/
 set_option autoImplicit false
 noncomputable section
 namespace MRCN.Planar.Bundle

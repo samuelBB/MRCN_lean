@@ -1,7 +1,7 @@
 import MRCN.PlanarProgram
 import MRCN.CubicProgram
 
-/-! # Theorem 3.9 on bit lists with its graph class
+/-! # Theorem 3.7 on bit lists with its graph class
 
 `planarCross` is the crossing threshold on simple connected bipartite planar
 graphs of treedepth at most five and treewidth exactly two. The counted
@@ -73,7 +73,7 @@ theorem StraightPlanar.rename (c : StraightPlanar ℝ A) : StraightPlanar ℝ B 
       exact ⟨e w, by simpa using a, by simpa [Equiv.eq_symm_apply] using b, by simpa [Equiv.eq_symm_apply] using c⟩
 end
 
-/-- The graph class of Theorem 3.9. -/
+/-- The graph class of Theorem 3.7. -/
 structure Shape {X I : Type} (G : I → Pair X) : Prop where
   simple : Graph.Simple G
   connected : Connected (joined G)
@@ -102,7 +102,7 @@ theorem listing_shape {r : ℕ} (arcs : List (Fin r × Fin r)) (loop : ∀ a ∈
       rw [l.apply_symm_apply, l.apply_symm_apply] at q
       exact q.symm), pl.rename l h⟩
 
-/-- The crossing threshold on the graphs of Theorem 3.9. -/
+/-- The crossing threshold on the graphs of Theorem 3.7. -/
 def planarCross (κ : Kind) (y : List Bool) : Prop := ∃ N K es, ∃ h : Plain N es, Shape (table N es h.1) ∧
   y = graphBits N K es ∧ K ≤ κ.best (table N es h.1)
 
@@ -130,7 +130,7 @@ theorem shaped (κ : Kind) {x : List Bool} (h : fasArcs x) : planarCross κ (tra
   obtain ⟨rfl, rfl, rfl⟩ := graphBits_injective e
   exact ⟨_, _, _, p, sh, rfl, le⟩
 
-/-- Theorem 3.9 on bit lists, with the graph class of the output. A yes
+/-- Theorem 3.7 on bit lists, with the graph class of the output. A yes
 instance with an arc gives a yes instance in the class. Any other bit list is a
 no instance or has no arcs. -/
 def planarShape (κ : Kind) : Chain.Lists.GapReduction fasArcs (fun x => ¬fasLanguage x) (planarCross κ) program where

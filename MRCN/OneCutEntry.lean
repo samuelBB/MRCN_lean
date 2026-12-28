@@ -1,7 +1,7 @@
 import MRCN.OneCutRuntime
 import MRCN.CurveCorollaries
 
-/-! # The approximation algorithm of Proposition 3.8 from input bits to output bits
+/-! # The approximation algorithm of Proposition 6.2 from input bits to output bits
 Below the cap the driver searches all orders. Otherwise it asks the cut solver
 one question and writes one order. The bounds hold against every drawing in a
 disk with arbitrary supporting curves. The cut solver is a hypothesis. -/

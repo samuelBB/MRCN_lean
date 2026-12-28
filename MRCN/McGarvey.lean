@@ -6,7 +6,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
 /-!
-# McGarvey's word (Theorem 3.9, hardness step)
+# McGarvey's word (Theorem 3.7, hardness step)
 
 Fix a ranking `f : Fin r → ℕ` of the symbols, injective. In a word, a pair
 of positions `i < j` *agrees* when `f wᵢ < f wⱼ`.

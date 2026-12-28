@@ -2,7 +2,7 @@ import MRCN.PlanarCount
 import MRCN.McGarvey
 
 /-!
-# The convex count of the planar reduction: closed forms (Theorem 3.9)
+# The convex count of the planar reduction: closed forms (Theorem 3.7)
 
 `pair_count`: among the ordered pairs of distinct ranks `m, m' < n`, count
 those with `m < m' ↔ c ≤ m'`. There are `C(n,2) + c(n−c)` of them.

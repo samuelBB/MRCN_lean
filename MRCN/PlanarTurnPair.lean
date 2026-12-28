@@ -1,6 +1,6 @@
 import MRCN.OrderAcyclic
 
-/-! # Fan paths in a uniform acyclic order type (Theorem 3.9, part i) -/
+/-! # Fan paths in a uniform acyclic order type (Theorem 3.7, part i) -/
 set_option autoImplicit false
 noncomputable section
 namespace MRCN.Planar.TurnFan

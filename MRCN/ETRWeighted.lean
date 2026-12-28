@@ -1,7 +1,7 @@
 import MRCN.ETRSize
 
 /-!
-# Weighted membership (Corollary 5.3, membership half)
+# Weighted membership (Corollary 5.4, membership half)
 
 For positive-integer edge weights `w`, the weighted straight crossing count
 is `∑_{pairs} w(e)w(f)·[proper crossing]`. `wformula g w K` replaces the

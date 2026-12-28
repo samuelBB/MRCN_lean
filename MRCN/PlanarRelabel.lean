@@ -1,6 +1,6 @@
 import MRCN.PlanarDominance
 
-/-! # Permuting whole symbol bundles on the original graph (Theorem 3.9) -/
+/-! # Permuting whole symbol bundles on the original graph (Theorem 3.7) -/
 set_option autoImplicit false
 noncomputable section
 namespace MRCN.Planar.Bundle

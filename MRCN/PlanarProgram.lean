@@ -361,7 +361,7 @@ theorem program_cost (x : List Bool) : (program x).2 ≤ costPoly.eval x.length 
     exact (Nat.add_le_add c s).trans (Nat.le_add_right _ 7)
 
 /-- Feedback arc set reduces to the crossing threshold on the planar graphs of
-Theorem 3.9, by one charged map for the convex, straight and pseudolinear
+Theorem 3.7, by one charged map for the convex, straight and pseudolinear
 models. -/
 def planarMap (κ : Kind) : Reduction fasLanguage (crossLanguage κ) program where
   size := sizePoly

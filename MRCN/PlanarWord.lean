@@ -1,7 +1,7 @@
 import MRCN.PlanarClosed
 
 /-!
-# The planar reduction on McGarvey's word (Theorem 3.9)
+# The planar reduction on McGarvey's word (Theorem 3.7)
 
 The source edges are now set by McGarvey's word `word r arcs`, and the symbol
 blocks by a display ranking `σ`. Position `i` gets the block `σ (word[i])`.

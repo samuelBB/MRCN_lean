@@ -3,7 +3,7 @@ import MRCN.StraightCuts
 import MRCN.Membership
 
 /-!
-# Existential theory of the reals: syntax and the MRCN membership formula (2.1)
+# Existential theory of the reals: syntax and the MRCN membership formula (5.2)
 
 Mathlib has no `∃ℝ` class, so we fix a small explicit syntax. `Poly` is a
 polynomial expression tree over variables `x₀, x₁, …` and integer constants.

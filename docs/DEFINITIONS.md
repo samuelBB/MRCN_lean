@@ -2,7 +2,7 @@
 
 Lean checks that the theorems follow from the definitions. A reader has to check that the definitions say what the paper means. These are the ones that the main theorems rest on. Files are in `MRCN/`.
 
-## Drawings (Theorems 1.1, 1.4 and 3.1)
+## Drawings (Theorems 1.1 and 1.4, Proposition 3.1)
 
 | Definition | File | Question |
 |---|---|---|
@@ -13,7 +13,7 @@ Lean checks that the theorems follow from the definitions. A reader has to check
 | `Disk.Curve`, `Disk.Curve.Once`, `Disk.CurveDrawing`, `Disk.curveScores` | CurveDrawing.lean | Is this the definition of a pseudolinear drawing in Section 2 of the paper? |
 | `Split.Turns`, `Split.Turns.Acyclic`, `Split.abstractOrders`, `Split.realOrders` | PathParity.lean, OrderAcyclic.lean, OrderMaximum.lean | Is this an acyclic abstract order type of rank three? |
 
-## Problems and complexity classes (Theorems 1.1 to 1.3, Section 3, Appendix C)
+## Problems and complexity classes (Theorems 1.1 to 1.3, Sections 3 and 5, Appendix C)
 
 | Definition | File | Question |
 |---|---|---|
@@ -26,17 +26,19 @@ Lean checks that the theorems follow from the definitions. A reader has to check
 | `ETR.Poly`, `ETR.Form`, `ETR.Holds`, `ETR.etrLanguage` | ETRMembership.lean, FormulaCode.lean | Are these the true existential sentences over the reals with integer coefficients? |
 | `Girth.Girthy`, `Girth.nearRoot`, `Girth.Complete` | GirthComplete.lean | Is this the class in Theorem 1.2, and completeness for it? |
 | `Num.cubicClass`, `Split.ConnectedCubic`, `Split.TwoShort` | ClassTape.lean, ThreeModels.lean | Are these the two classes in Theorem 1.3? |
-| `Planar.Shape`, `PlanarOut.fasLanguage` | PlanarClass.lean, PlanarOutput.lean | Are these the class and the source problem in Theorem 3.9? |
+| `Planar.Shape`, `PlanarOut.fasLanguage` | PlanarClass.lean, PlanarOutput.lean | Are these the class and the source problem in Theorem 3.7? |
+| `Incidence.Compute.Output.Bounded` | IncidenceOutput.lean | Are these the bounds on degrees and weights in Corollary C.3? They are proved for outputs of the reduction, not tested on arbitrary inputs |
 | `Split.Sat.satYes`, `Split.Sat.satNo` | SatProgram.lean | Are these the two sides of the 3SAT gap problem? |
 
-An encoded graph gives the number of vertices in binary, followed by the list of edges. A short input can therefore have very many isolated vertices.
+An encoded graph gives the number of vertices in binary, followed by the list of edges. A short input can therefore have very many isolated vertices. They do not affect crossings. For the algorithm in Proposition 6.2, which returns a vertex order, the input lists the vertices explicitly (`Split.Encoded.Input`).
 
-## Precision and approximation (Theorems 1.5 and 7.3, Proposition 3.8)
+## Precision and approximation (Theorems 1.5 and 7.5, Proposition 6.2)
 
 | Definition | File | Question |
 |---|---|---|
 | `Record.Grid` | DrawingBits.lean | Is every coordinate a quotient of integers of absolute value at most 2^b? |
-| `Template.close`, `Template.Trade`, `Template.Profile` | Tradeoff.lean, PrecisionFamilies.lean | Do these express the ranges of relative error in 1.5 and 7.3? |
+| `Cells.Backed`, `Record.Decoded` | Supports.lean, Sheet.lean | Does each retained line pass through two rational points of bounded height? Lemma 7.3 is proved for such lines only |
+| `Template.close`, `Template.Trade`, `Template.Profile` | Tradeoff.lean, PrecisionFamilies.lean | Do these express the ranges of relative error in 1.5 and 7.5? |
 | `Split.Mass.CutOracle` | CutOracle.lean | Is this the guarantee of the cut algorithm? |
 
 ## Topological affine planes (Lemmas 4.3 and 4.4)

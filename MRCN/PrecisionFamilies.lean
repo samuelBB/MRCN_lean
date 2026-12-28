@@ -1,6 +1,6 @@
 import MRCN.PrecisionWindow
 
-/-! # One pair of families for Theorems 1.5 and 7.3
+/-! # One pair of families for Theorems 1.5 and 7.5
 The graph pair is chosen before the intermediate accuracy, polynomial
 degree, drawing or bit budget. The endpoint uses the actual vertex count.
 -/

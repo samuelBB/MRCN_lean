@@ -1,7 +1,7 @@
 import MRCN.PlanarFan
 
 /-!
-# Independent representatives in Theorem 3.9
+# Independent representatives in Theorem 3.7
 
 X i indexes the paths in bundle i. Sum over the full dependent product
 of choices, clearing the common denominator. The pair kernel is ordered

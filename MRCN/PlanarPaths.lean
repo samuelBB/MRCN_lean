@@ -1,7 +1,7 @@
 import MRCN.PlanarAverage
 
 /-!
-# From representative paths to an entire convex fan (Theorem 3.9)
+# From representative paths to an entire convex fan (Theorem 3.7)
 
 P indexes all paths and g maps each to its bundle. No monotonicity of
 the bundle map or restriction on the cyclic order is needed.

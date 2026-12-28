@@ -1,7 +1,7 @@
 import MRCN.PlanarTreewidth
 
 /-!
-# The planar reduction: treewidth exactly 2 (Theorem 3.9)
+# The planar reduction: treewidth exactly 2 (Theorem 3.7)
 
 `not_tw1_of_square`: a graph containing a 4-cycle has no tree decomposition of
 width 1. This is the minimum-degree argument.

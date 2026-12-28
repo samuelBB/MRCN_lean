@@ -1,7 +1,7 @@
 import MRCN.PlanarTurnGraph
 import MRCN.OrderBridge
 
-/-! # Theorem 3.9 threshold transfer and the geometric input for arc drawings -/
+/-! # Theorem 3.7 threshold transfer and the geometric input for arc drawings -/
 set_option autoImplicit false
 noncomputable section
 namespace MRCN.Planar.TurnFan

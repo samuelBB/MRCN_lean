@@ -1,6 +1,6 @@
 import MRCN.PlanarSource
 
-/-! # Joint representative choice for the complete edge list (Theorem 3.9)
+/-! # Joint representative choice for the complete edge list (Theorem 3.7)
 
 Each path contributes two legs. Keep the within-bundle and source–source
 terms fixed while sampling all other interactions together.

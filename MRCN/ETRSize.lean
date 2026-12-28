@@ -2,7 +2,7 @@ import MRCN.ETRMembership
 import MRCN.SerialSize
 
 /-!
-# Size of the membership formula (2.1)
+# Size of the membership formula (5.2)
 
 `formula_size`: if every edge label is below `2^k` and there are at most
 `2^m` edges, the membership formula has size at most

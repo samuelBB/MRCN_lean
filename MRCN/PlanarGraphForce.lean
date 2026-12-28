@@ -1,7 +1,7 @@
 import MRCN.PlanarScale
 import MRCN.PlanarGraph
 
-/-! # Fan forcing on the actual reduction graph, including all sources (Theorem 3.9) -/
+/-! # Fan forcing on the actual reduction graph, including all sources (Theorem 3.7) -/
 set_option autoImplicit false
 noncomputable section
 namespace MRCN.Planar.Bundle

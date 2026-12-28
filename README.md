@@ -4,7 +4,7 @@ Lean 4 proofs for the paper
 
 > Sammy Bald, *Maximum Rectilinear and Pseudolinear Crossing Numbers: Complexity, Separation, and Coordinate Bounds*. [Link to the paper to be added.]
 
-The paper asks how many pairs of edges of a graph can cross when the edges are straight segments, or arcs of a pseudoline arrangement. This repository states and proves its numbered results in Lean 4 with Mathlib. Hardness results that the paper takes from the literature are cited here too, not proved.
+The paper asks how many pairs of edges of a graph can cross when the edges are straight segments, or arcs of a pseudoline arrangement. This repository has a Lean 4 counterpart, with Mathlib, for each of its numbered results. In a few places the Lean version covers less, see *Scope of verification* below. Hardness results that the paper takes from the literature are cited here too, not proved.
 
 ## Main results
 
@@ -15,7 +15,7 @@ The paper asks how many pairs of edges of a graph can cross when the edges are s
 | Theorem 1.3 | On connected cubic graphs the convex and pseudolinear problems are NP-complete and the straight-line problem is NP-hard. Approximation within some constant factor is hard too | `Num.class_complete` ([ClassTape](MRCN/ClassTape.lean))<br>`Num.scheme_tape` ([CubicTape](MRCN/CubicTape.lean)) |
 | Theorem 1.4 | A graph with 1,164 vertices whose pseudolinear maximum exceeds its straight-line maximum by at least 104 | `Example.Witness.separation` ([CurveDrawing](MRCN/CurveDrawing.lean)) |
 | Theorem 1.5 | Graphs for which every near-optimal straight-line drawing needs coordinates with exponentially many bits | `Precision.unweighted` ([Unweighted](MRCN/Unweighted.lean))<br>`Precision.weighted` ([Weighted](MRCN/Weighted.lean)) |
-| Theorem 3.1 | The pseudolinear maximum equals the maximum over abstract order types | `Disk.curve_optimum` ([CurveOptimum](MRCN/CurveOptimum.lean)) |
+| Proposition 3.1 | The pseudolinear maximum equals the maximum over abstract order types | `Disk.curve_optimum` ([CurveOptimum](MRCN/CurveOptimum.lean)) |
 
 [docs/RESULTS.md](docs/RESULTS.md) lists all 42 numbered statements of the paper with their Lean names, and says where a Lean statement differs from the printed one. [Results.lean](Results.lean) has Lean print each of these theorems and the axioms it uses. The output is in [verification/results.txt](verification/results.txt).
 
@@ -24,7 +24,19 @@ The paper asks how many pairs of edges of a graph can cross when the edges are s
 - **No axioms beyond the usual ones.** Every theorem uses at most `propext`, `Classical.choice` and `Quot.sound`. The sources contain no `sorry`, no added axiom and no `native_decide`.
 - **Hardness of the source problems is cited.** Lean proves the reductions. That stretchability, 3SAT, the MaxCut gap problem and feedback arc set are hard is taken from the literature. [docs/CITED_INPUTS.md](docs/CITED_INPUTS.md) states each input next to its source.
 - **Complexity classes are defined here,** because Mathlib has none. Polynomial time means a deterministic multitape Turing machine with a polynomial step bound. NP and ∃ℝ are built on it.
-- **Four parts are weaker than in the paper.** For the approximation algorithm (Proposition 3.8) the guarantee of the cut algorithm is a hypothesis, and its running time is a declared step count. The time needed to encode a general partial specification (Propositions 4.10 and C.1) is not formalized. Neither is a test for the graph class in Theorem 3.9, nor the routine last step from a gap problem to inapproximability in Theorem 1.3 and Corollary 3.5.
+
+## Scope of verification
+
+In these places Lean covers less than the paper:
+
+- **Approximation algorithm (Proposition 6.2).** The guarantee of the cut algorithm is a hypothesis, and the running time is a declared step count.
+- **Repeated squaring (Lemma 7.3).** Lean proves the version needed for the coordinate lower bounds, with a different table of signs. Every retained line passes through two rational points of bounded height, and the deleted vertices have total cost less than r. The theorem bounds the recovered values by ratios of distances. It does not state the paper's general conclusion about the span of the retained lines. In Theorems 1.5 and 7.5 and Corollary C.3 the points are vertices of the drawing, so this version suffices there.
+- **Weighted graphs of maximum degree 18 (Corollary C.3).** The bounds on degrees and weights are proved for the outputs of the reduction. A test of whether an arbitrary input satisfies them is not formalized. The paper has one in its proof.
+- **Planar bipartite graphs (Theorem 3.7).** A test for the graph class is not formalized.
+- **Encoding time (Propositions 4.10 and C.1).** The time needed to encode a general partial specification is not formalized.
+- **Hardness of approximation (Theorem 1.3 and Corollary 3.5).** The routine last step from a gap problem to hardness of approximation is not formalized.
+
+Most remarks outside the numbered statements are not formalized either.
 
 A proof checker confirms that the theorems follow from the definitions. Whether the definitions say what the paper means is for a reader to judge. [docs/DEFINITIONS.md](docs/DEFINITIONS.md) is a short reading list for that.
 

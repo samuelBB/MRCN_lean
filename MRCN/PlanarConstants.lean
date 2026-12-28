@@ -1,7 +1,7 @@
 import MRCN.PlanarReduction
 
 /-!
-# The planar reduction: explicit constants (Theorem 3.9)
+# The planar reduction: explicit constants (Theorem 3.7)
 
 Here the σ-independent part `Const` of `Red.ordered_eq` is evaluated for the
 multipliers of `PlanarReduction`.

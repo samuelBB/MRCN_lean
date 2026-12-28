@@ -1,7 +1,7 @@
 import MRCN.PlanarTurnPair
 import MRCN.PlanarFAS
 
-/-! # The transversal supplies a linear order in Theorem 3.9, part ii -/
+/-! # The transversal supplies a linear order in Theorem 3.7, part ii -/
 set_option autoImplicit false
 noncomputable section
 namespace MRCN.Planar.TurnFan

@@ -7,13 +7,13 @@ statement. Run `lake env lean Results.lean` after `lake build`. -/
 
 open MRCN
 
-/-! ## 1. Introduction -/
+/-! ## Introduction -/
 
 -- Theorem 1.1: ∃ℝ-completeness
 #check @MRCN.Num.straight_tape
 #print axioms MRCN.Num.straight_tape
 
--- Theorem 1.2: High girth
+-- Theorem 1.2: Large girth
 #check @MRCN.Girth.high_girth
 #print axioms MRCN.Girth.high_girth
 #check @MRCN.Girth.fixed_girth
@@ -21,7 +21,7 @@ open MRCN
 #check @MRCN.Girth.high_girth_real
 #print axioms MRCN.Girth.high_girth_real
 
--- Theorem 1.3: Restricted classes
+-- Theorem 1.3: Cubic and subcubic graphs
 #check @MRCN.Num.class_complete
 #print axioms MRCN.Num.class_complete
 #check @MRCN.Num.scheme_tape
@@ -33,7 +33,7 @@ open MRCN
 #check @MRCN.Example.Witness.class_separation
 #print axioms MRCN.Example.Witness.class_separation
 
--- Theorem 1.5: Precision
+-- Theorem 1.5: Precision of near-optimal drawings
 #check @MRCN.Precision.unweighted
 #print axioms MRCN.Precision.unweighted
 #check @MRCN.Precision.weighted
@@ -41,15 +41,15 @@ open MRCN
 #check @MRCN.Template.same_families
 #print axioms MRCN.Template.same_families
 
-/-! ## 2. Preliminaries -/
+/-! ## Membership in ∃ℝ -/
 
--- Lemma 2.1: Membership in ∃ℝ
+-- Lemma 5.2: Membership in ∃ℝ
 #check @MRCN.Num.writer_tape
 #print axioms MRCN.Num.writer_tape
 
-/-! ## 3. Pseudolinear optimization -/
+/-! ## NP-completeness and approximation -/
 
--- Theorem 3.1: Order-type characterization
+-- Proposition 3.1: Order-type characterization
 #check @MRCN.Split.Pseudolinear.Disk.curve_optimum
 #print axioms MRCN.Split.Pseudolinear.Disk.curve_optimum
 
@@ -61,7 +61,7 @@ open MRCN
 #check @MRCN.Split.Pseudolinear.Disk.Configuration.criterion_count
 #print axioms MRCN.Split.Pseudolinear.Disk.Configuration.criterion_count
 
--- Corollary 3.3: Membership in NP
+-- Corollary 3.3: NP membership
 #check @MRCN.Num.curve_np
 #print axioms MRCN.Num.curve_np
 
@@ -83,11 +83,11 @@ open MRCN
 #check @MRCN.Split.Band.structure_both
 #print axioms MRCN.Split.Band.structure_both
 
--- Proposition 3.7: Folding
+-- Proposition 6.1: Convex drawings keep half the crossings
 #check @MRCN.Split.Pseudolinear.Disk.CurveDrawing.folding
 #print axioms MRCN.Split.Pseudolinear.Disk.CurveDrawing.folding
 
--- Proposition 3.8: A polynomial-time crossing approximation
+-- Proposition 6.2: An 11/25-approximation algorithm
 #check @MRCN.Split.OneCutEntry.large_curve
 #print axioms MRCN.Split.OneCutEntry.large_curve
 #check @MRCN.Split.OneCutEntry.small_curve
@@ -95,11 +95,11 @@ open MRCN
 #check @MRCN.Split.OneCutEntry.run_cost
 #print axioms MRCN.Split.OneCutEntry.run_cost
 
--- Theorem 3.9: Planar bipartite graphs
+-- Theorem 3.7: Planar bipartite graphs
 #check @MRCN.Num.planar_tape
 #print axioms MRCN.Num.planar_tape
 
-/-! ## 4. Dense encoding -/
+/-! ## Encoding sides of lines as crossings -/
 
 -- Lemma 4.1: Candidate decoder
 #check @MRCN.decode
@@ -121,7 +121,7 @@ open MRCN
 #check @MRCN.Plane.AffinePlane.window
 #print axioms MRCN.Plane.AffinePlane.window
 
--- Lemma 4.5: Completeness placement
+-- Lemma 4.5: Bipolar completeness placement
 #check @MRCN.Strip.construct
 #print axioms MRCN.Strip.construct
 #check @MRCN.Dense.Realization.completeness
@@ -149,7 +149,7 @@ open MRCN
 #check @MRCN.Encoding.default_size
 #print axioms MRCN.Encoding.default_size
 
--- Proposition 4.10: Dense encoding
+-- Proposition 4.10: Dense bipolar sidedness encoding
 #check @MRCN.Graph.encoding
 #print axioms MRCN.Graph.encoding
 #check @MRCN.Graph.vertex_size
@@ -157,45 +157,45 @@ open MRCN
 #check @MRCN.Graph.edge_size
 #print axioms MRCN.Graph.edge_size
 
-/-! ## 5. Stretchability, hardness and separation -/
+/-! ## ∃ℝ-completeness and separation -/
 
--- Proposition 5.1: Cell signs
+-- Proposition 5.1: Cell signs determine stretchability
 #check @MRCN.ETR.stretchable_cells
 #print axioms MRCN.ETR.stretchable_cells
 #check @MRCN.ETR.stretchable_local
 #print axioms MRCN.ETR.stretchable_local
 
--- Lemma 5.2: Bipolarization
+-- Lemma 5.3: Computable bipolarization of a wiring diagram
 #check @MRCN.Num.table_tape
 #print axioms MRCN.Num.table_tape
 
--- Corollary 5.3: Weighted problem
+-- Corollary 5.4: Weighted graphs
 #check @MRCN.Num.weighted_tape
 #print axioms MRCN.Num.weighted_tape
 
--- Corollary 5.4: Promise gap
+-- Corollary 5.5: Explicit promise gap
 #check @MRCN.ETR.promise_gap
 #print axioms MRCN.ETR.promise_gap
 
--- Lemma 5.5: Sparse obstruction
+-- Lemma 5.6: Sparse obstruction
 #check @MRCN.Sparse.obstruction
 #print axioms MRCN.Sparse.obstruction
 
-/-! ## 6. Coordinate height -/
+/-! ## Coordinate precision: upper bound and arrangement span -/
 
--- Proposition 6.1: Universal upper bound
+-- Proposition 7.1: Universal coordinate upper bound
 #check @MRCN.Sample.universal
 #print axioms MRCN.Sample.universal
 #check @MRCN.Sample.threshold
 #print axioms MRCN.Sample.threshold
 
--- Lemma 6.2: Height and span
+-- Lemma 7.2: Coordinate height controls line-arrangement span
 #check @MRCN.Height.span_ratio
 #print axioms MRCN.Height.span_ratio
 
-/-! ## 7. Coordinate lower bounds -/
+/-! ## Coordinate precision: lower bounds -/
 
--- Lemma 7.1: Arithmetic source
+-- Lemma 7.3: Arithmetic source surviving row erasures
 #check @MRCN.Model.atlas
 #print axioms MRCN.Model.atlas
 #check @MRCN.Slots.layout
@@ -205,7 +205,7 @@ open MRCN
 #check @MRCN.Record.read_layout
 #print axioms MRCN.Record.read_layout
 
--- Lemma 7.2: Binary tree with bypasses
+-- Lemma 7.4: A binary tree with bypasses
 #check @MRCN.Bypass.vertex_count
 #print axioms MRCN.Bypass.vertex_count
 #check @MRCN.Bypass.ordered
@@ -219,7 +219,7 @@ open MRCN
 #check @MRCN.Bypass.survive
 #print axioms MRCN.Bypass.survive
 
--- Theorem 7.3: Intermediate accuracies
+-- Theorem 7.5: Precision at intermediate accuracies
 #check @MRCN.Template.same_families
 #print axioms MRCN.Template.same_families
 #check @MRCN.Template.intermediate
@@ -227,11 +227,11 @@ open MRCN
 
 /-! ## Appendices -/
 
--- Lemma A.1: Four-cell gate
+-- Lemma A.1: Four-cell intersection gate
 #check @MRCN.Gate.four_cell
 #print axioms MRCN.Gate.four_cell
 
--- Lemma B.1: Polynomial grid
+-- Lemma B.1: Preserving crossings on a polynomial grid
 #check @MRCN.Lattice.short_grid
 #print axioms MRCN.Lattice.short_grid
 #check @MRCN.Lattice.short_grid_scores
@@ -249,7 +249,7 @@ open MRCN
 #check @MRCN.Incidence.Bounded.bounded_incidence
 #print axioms MRCN.Incidence.Bounded.bounded_incidence
 
--- Corollary C.3: Weighted problem, maximum degree 18
+-- Corollary C.3: Weighted graphs of maximum degree 18
 #check @MRCN.Machines.Wire.tape_reduction
 #print axioms MRCN.Machines.Wire.tape_reduction
 #check @MRCN.WeightedBounded.weighted_bounded

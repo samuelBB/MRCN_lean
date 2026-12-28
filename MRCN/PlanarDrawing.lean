@@ -3,7 +3,7 @@ import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Linarith
 
 /-!
-# Straight-line planarity and level drawings (Theorem 3.9)
+# Straight-line planarity and level drawings (Theorem 3.7)
 
 `StraightDrawing 𝕜 A` is a straight-line planar drawing of `A` over any ordered
 field `𝕜` (for example ℚ or ℝ):

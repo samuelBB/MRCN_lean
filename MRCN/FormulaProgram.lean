@@ -1,6 +1,6 @@
 import MRCN.FormulaCode
 
-/-! # A counted program that writes the existential formula (2.1)
+/-! # A counted program that writes the existential formula (5.2)
 
 On every bit string the program validates the graph, renumbers its vertices
 by positions in the edge list, and writes the membership formula. This is a
@@ -265,7 +265,7 @@ theorem writer_bounds (x : List Bool) :
     rw [emitOrder_value, ← encodeFields_eq]
     exact ⟨by omega, by omega⟩
 
-/-- Lemma 2.1 on bit strings: the straight crossing threshold reduces to
+/-- Lemma 5.2 on bit strings: the straight crossing threshold reduces to
 true existential sentences by a counted program with polynomial bounds. -/
 def straightWriter : Charge.Reduction (crossLanguage .straight) etrLanguage writer where
   size := writerSize

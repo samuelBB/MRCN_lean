@@ -6,7 +6,7 @@ import MRCN.StarBounds
 
 /-! # Bit-list statements for drawings with curved supports
 
-The counted programs of 1.3, 3.3, 3.5 and 3.9 are stated for optima over
+The counted programs of 1.3, 3.3, 3.5 and 3.7 are stated for optima over
 abstract order types. A pseudolinear drawing in the paper lies in a disk and
 has arbitrary supporting curves. By `Disk.curve_optimum` the two optima agree
 on simple graphs, so every one of these statements holds for such drawings. -/
@@ -59,7 +59,7 @@ theorem sat_curve {d : ℕ} (hd : d ≤ 1) (x : Bits) :
     Sat.satYes x ↔ cubicCurve d (chain Sat.program (Chain.Lists.Exact.program d) x).1 := by
   rw [cubic_curve]; exact Sat.exact_iff hd .pseudolinear x
 
-/-- The curved threshold on the graphs of Theorem 3.9. -/
+/-- The curved threshold on the graphs of Theorem 3.7. -/
 def planarCurve (y : Bits) : Prop := ∃ N K es, ∃ h : Plain N es,
   Planar.Shape (table N es h.1) ∧ y = graphBits N K es ∧ Drawable h K
 
@@ -67,7 +67,7 @@ theorem planar_curve : planarCurve = PlanarOut.planarCross .pseudolinear := by
   funext y
   simp only [planarCurve, PlanarOut.planarCross, drawable_iff]
 
-/-- Theorem 3.9 for curved drawings, on bit lists. -/
+/-- Theorem 3.7 for curved drawings, on bit lists. -/
 def planarCurves : Chain.Lists.GapReduction PlanarOut.fasArcs (fun x => ¬PlanarOut.fasLanguage x) planarCurve PlanarOut.program :=
   planar_curve ▸ PlanarOut.planarShape .pseudolinear
 
