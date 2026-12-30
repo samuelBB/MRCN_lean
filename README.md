@@ -2,7 +2,7 @@
 
 Lean 4 proofs for the paper
 
-> Sammy Bald, *Maximum Rectilinear and Pseudolinear Crossing Numbers: Complexity, Separation, and Coordinate Bounds*. [Link to the paper to be added.]
+> Sammy Bald, *Maximum Rectilinear and Pseudolinear Crossing Numbers: Complexity, Separation, and Coordinate Bounds*. [arXiv:2612.47140](https://arxiv.org/abs/2612.47140), 2026.
 
 The paper asks how many pairs of edges of a graph can cross when the edges are straight segments, or arcs of a pseudoline arrangement. This repository has a Lean 4 counterpart, with Mathlib, for each of its numbered results. In a few places the Lean version covers less, see *Scope of verification* below. Hardness results that the paper takes from the literature are cited here too, not proved.
 
@@ -60,7 +60,7 @@ lake env lean Results.lean
 python3 scripts/audit.py
 ```
 
-The audit lists every public theorem in `MRCN/`, asks Lean for the axioms each one uses, and fails if any other axiom appears. It took about 4 minutes on the same machine and used three Lean processes. Use `--jobs 1` if memory is short.
+The audit lists every public theorem in `MRCN/`, asks Lean for the axioms each one uses, and fails if any other axiom appears. It took about 4–5 minutes on the same machine and used three Lean processes. Use `--jobs 1` if memory is short.
 
 ## Contents
 
